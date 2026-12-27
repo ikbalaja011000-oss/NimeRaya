@@ -4,9 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NimeRaya - Temukan informasi anime, rekomendasi, sinopsis, dan dunia anime favoritmu.">
   <meta name="theme-color" content="#100B20">
-  <title>NimeRaya - Your World of Anime</title>
+
+  <title>NimeRaya - Anime Streaming & Anime Terbaru</title>
+  <meta name="description" content="Jelajahi dunia anime bersama NimeRaya. Temukan rekomendasi anime, anime populer, informasi terbaru, dan berbagai genre anime favorit.">
+  <meta name="keywords" content="NimeRaya, anime, anime terbaru, anime populer, anime Jepang, rekomendasi anime">
 
   <style>
     :root {
@@ -14,373 +16,973 @@
       --panel: #1B1230;
       --panel2: #24183D;
       --purple: #8B5CF6;
+      --violet: #A78BFA;
       --light: #C4B5FD;
       --white: #F5F0FF;
       --muted: #A69BBE;
+      --border: rgba(196,181,253,.15);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
 
     body {
       background: var(--bg);
       color: var(--white);
-      font-family: Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       line-height: 1.6;
     }
 
-    a { color: inherit; text-decoration: none; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(16,11,32,.96);
-      border-bottom: 1px solid #34244D;
-      backdrop-filter: blur(12px);
+    button, input {
+      font: inherit;
     }
 
-    .nav {
-      max-width: 1200px;
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
       margin: auto;
-      padding: 17px 22px;
+    }
+
+    /* HEADER */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(16,11,32,.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 72px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 20px;
     }
 
     .logo {
       font-size: 27px;
       font-weight: 900;
-      letter-spacing: -1px;
-      color: white;
+      letter-spacing: -1.5px;
     }
 
-    .logo span { color: var(--purple); }
+    .logo span {
+      color: var(--purple);
+    }
 
     .nav-links {
       display: flex;
-      gap: 25px;
+      align-items: center;
+      gap: 28px;
       color: var(--muted);
       font-size: 14px;
     }
 
-    .nav-links a:hover { color: var(--light); }
-
-    .hero {
-      max-width: 1200px;
-      margin: 35px auto;
-      padding: 65px 35px;
-      border: 1px solid #49316D;
-      border-radius: 22px;
-      background:
-        radial-gradient(ellipse at 85% 20%, #7041B866, transparent 40%),
-        linear-gradient(120deg, #24153E, #100B20 75%);
-    }
-
-    .hero-tag {
+    .nav-links a:hover,
+    .nav-links a.active {
       color: var(--light);
-      font-size: 12px;
-      letter-spacing: 3px;
-      font-weight: bold;
     }
 
-    .hero h1 {
-      font-size: clamp(36px, 6vw, 64px);
-      line-height: 1.12;
-      margin: 17px 0;
-      max-width: 650px;
-    }
-
-    .hero h1 span { color: var(--light); }
-
-    .hero p {
-      max-width: 550px;
-      color: var(--muted);
-      margin-bottom: 25px;
-    }
-
-    .button {
-      display: inline-block;
-      background: var(--purple);
+    .nav-button {
+      display: none;
       color: white;
-      padding: 12px 23px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
       border-radius: 9px;
-      font-weight: bold;
-      border: none;
+      padding: 8px 12px;
       cursor: pointer;
     }
 
-    .button:hover { background: #7542DB; }
+    /* HERO */
 
-    main {
-      max-width: 1200px;
-      margin: auto;
-      padding: 0 22px 60px;
+    .hero {
+      position: relative;
+      min-height: 430px;
+      margin: 32px auto 45px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 55px;
+      background:
+        radial-gradient(ellipse at 78% 35%, rgba(139,92,246,.40), transparent 38%),
+        radial-gradient(ellipse at 90% 100%, rgba(74,35,140,.35), transparent 45%),
+        linear-gradient(115deg, #25163D 0%, #171027 60%, #100B20 100%);
     }
 
-    .section { margin-top: 45px; }
+    .hero::before {
+      content: "N";
+      position: absolute;
+      right: 8%;
+      top: -105px;
+      font-size: 490px;
+      line-height: 1;
+      font-weight: 900;
+      color: rgba(196,181,253,.055);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      color: var(--light);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.08;
+      margin: 17px 0;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: var(--light);
+    }
+
+    .hero-description {
+      color: var(--muted);
+      max-width: 540px;
+      font-size: 15px;
+      margin-bottom: 27px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 12px 21px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--purple);
+      color: white;
+      box-shadow: 0 7px 25px rgba(139,92,246,.2);
+    }
+
+    .btn-primary:hover {
+      background: #7542DB;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(255,255,255,.04);
+      border-color: var(--border);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--violet);
+      color: var(--light);
+    }
+
+    /* GENERAL SECTIONS */
+
+    .section {
+      margin: 55px auto;
+    }
 
     .section-heading {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 15px;
-      margin-bottom: 20px;
-    }
-
-    .section-heading h2 { font-size: 23px; }
-
-    .section-heading h2 span { color: var(--light); }
-
-    .search-box {
-      width: 100%;
-      max-width: 380px;
-      padding: 13px 16px;
-      border-radius: 9px;
-      border: 1px solid #49316D;
-      background: var(--panel);
-      color: white;
-      outline: none;
-    }
-
-    .search-box:focus { border-color: var(--purple); }
-
-    .genres {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      gap: 20px;
       margin-bottom: 22px;
     }
 
-    .genre {
-      background: var(--panel);
-      color: var(--light);
-      border: 1px solid #49316D;
-      border-radius: 30px;
-      padding: 8px 17px;
-      cursor: pointer;
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
     }
 
-    .genre.active, .genre:hover {
+    .section-title span {
+      color: var(--violet);
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .view-all {
+      color: var(--light);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* SEARCH */
+
+    .search-wrap {
+      width: min(340px, 100%);
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--panel);
+      color: white;
+      border: 1px solid var(--border);
+      outline: none;
+      border-radius: 10px;
+      padding: 13px 16px 13px 42px;
+      font-size: 13px;
+    }
+
+    .search-input:focus {
+      border-color: var(--purple);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    /* GENRE */
+
+    .genre-list {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .genre-btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 17px;
+      border-radius: 30px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .genre-btn:hover,
+    .genre-btn.active {
       background: var(--purple);
       color: white;
+      border-color: var(--purple);
     }
+
+    /* ANIME CARDS */
 
     .anime-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 18px;
+      gap: 19px;
     }
 
     .anime-card {
       background: var(--panel);
-      border: 1px solid #34244D;
+      border: 1px solid var(--border);
       border-radius: 13px;
       overflow: hidden;
       transition: .25s;
+      min-width: 0;
     }
 
     .anime-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-6px);
       border-color: var(--purple);
-      box-shadow: 0 8px 25px #8B5CF622;
+      box-shadow: 0 12px 30px rgba(0,0,0,.3);
     }
 
     .poster {
-      height: 220px;
-      background: linear-gradient(145deg, #49316D, #171027);
+      height: 235px;
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--light);
-      font-size: 15px;
-      font-weight: bold;
+      background: var(--poster-bg, linear-gradient(145deg,#49316D,#171027));
+    }
+
+    .poster::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      box-shadow: 0 0 50px rgba(255,255,255,.1);
+    }
+
+    .poster::after {
+      content: "";
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border: 1px solid rgba(255,255,255,.2);
+      transform: rotate(45deg);
+    }
+
+    .poster-art {
+      position: relative;
+      z-index: 1;
       text-align: center;
       padding: 15px;
     }
 
-    .anime-info { padding: 13px; }
+    .poster-art strong {
+      display: block;
+      font-size: 20px;
+      letter-spacing: 1px;
+      line-height: 1.2;
+      text-shadow: 0 3px 15px rgba(0,0,0,.5);
+    }
+
+    .poster-art small {
+      display: block;
+      margin-top: 9px;
+      font-size: 9px;
+      letter-spacing: 3px;
+      opacity: .75;
+    }
+
+    .anime-label {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      z-index: 2;
+      background: var(--purple);
+      color: white;
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .anime-info {
+      padding: 13px;
+    }
 
     .anime-info h3 {
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 5px;
+    }
+
+    .anime-meta {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .anime-rating {
+      color: #F4CC7C;
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    .empty-state {
+      display: none;
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 35px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+    }
+
+    /* FEATURE STRIP */
+
+    .feature-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature {
+      padding: 23px;
+      background: linear-gradient(145deg,var(--panel2),var(--panel));
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      background: rgba(139,92,246,.16);
+      color: var(--light);
+      border-radius: 11px;
+      font-size: 20px;
+      margin-bottom: 13px;
+    }
+
+    .feature h3 {
       font-size: 15px;
       margin-bottom: 5px;
     }
 
-    .anime-info p {
+    .feature p {
       font-size: 12px;
       color: var(--muted);
     }
 
-    .empty {
-      display: none;
-      color: var(--muted);
-      padding: 30px;
-      text-align: center;
-      grid-column: 1 / -1;
+    /* FOOTER */
+
+    .footer {
+      border-top: 1px solid var(--border);
+      margin-top: 65px;
+      padding: 38px 0 22px;
+      background: #0D0919;
     }
 
-    footer {
-      text-align: center;
-      padding: 30px 20px;
-      border-top: 1px solid #34244D;
-      color: var(--muted);
+    .footer-main {
+      display: flex;
+      justify-content: space-between;
+      gap: 35px;
+      flex-wrap: wrap;
+    }
+
+    .footer-about {
+      max-width: 390px;
+    }
+
+    .footer-about p {
       font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
     }
 
-    footer strong { color: var(--light); }
-
-    @media(max-width: 900px) {
-      .anime-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-links h4 {
+      margin-bottom: 12px;
+      font-size: 14px;
     }
 
-    @media(max-width: 600px) {
-      .nav { flex-wrap: wrap; }
-      .nav-links { gap: 14px; font-size: 12px; }
-      .hero { margin: 20px 12px; padding: 42px 22px; }
-      main { padding: 0 14px 40px; }
-      .anime-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .poster { height: 180px; }
-      .section-heading { align-items: flex-start; flex-direction: column; }
-      .search-box { max-width: none; }
+    .footer-links a {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 8px 0;
+    }
+
+    .footer-links a:hover {
+      color: var(--light);
+    }
+
+    .copyright {
+      border-top: 1px solid var(--border);
+      margin-top: 28px;
+      padding-top: 18px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 950px) {
+      .anime-grid {
+        grid-template-columns: repeat(4,1fr);
+      }
+    }
+
+    @media(max-width: 700px) {
+      .container {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .navbar {
+        min-height: 65px;
+      }
+
+      .nav-button {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        padding: 18px 22px;
+        background: #171027;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .hero {
+        min-height: 380px;
+        padding: 34px 23px;
+        margin-top: 20px;
+      }
+
+      .hero::before {
+        font-size: 330px;
+        right: -5%;
+        top: 0;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+      }
+
+      .section {
+        margin: 42px auto;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .search-wrap {
+        width: 100%;
+      }
+
+      .anime-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 13px;
+      }
+
+      .poster {
+        height: 205px;
+      }
+
+      .feature-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(min-width: 701px) and (max-width: 950px) {
+      .poster {
+        height: 210px;
+      }
     }
   </style>
 </head>
 
 <body>
-  <header>
-    <nav class="nav">
-      <a class="logo" href="#">Nime<span>Raya</span></a>
-      <div class="nav-links">
-        <a href="#">Beranda</a>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container navbar">
+
+      <a href="#" class="logo">Nime<span>Raya</span></a>
+
+      <button class="nav-button" id="menuButton" aria-label="Buka menu">
+        ☰
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#" class="active">Beranda</a>
         <a href="#anime">Daftar Anime</a>
         <a href="#genre">Genre</a>
-      </div>
-    </nav>
+        <a href="#about">Tentang</a>
+      </nav>
+
+    </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-tag">YOUR WORLD OF ANIME</div>
-    <h1>Explore The World <span>Of Anime.</span></h1>
-    <p>
-      Temukan informasi anime, rekomendasi tontonan,
-      sinopsis, dan berbagai cerita menarik dari dunia anime.
-    </p>
-    <a href="#anime" class="button">Jelajahi Anime</a>
-  </section>
+  <main class="container">
 
-  <main>
+    <!-- HERO -->
+    <section class="hero">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">YOUR WORLD OF ANIME</div>
+
+        <h1>
+          Explore The World
+          <span>Of Anime.</span>
+        </h1>
+
+        <p class="hero-description">
+          Selamat datang di NimeRaya. Temukan informasi anime,
+          rekomendasi tontonan, sinopsis, dan berbagai cerita
+          menarik dari dunia anime.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#anime" class="btn btn-primary">
+            ✦ Jelajahi Anime
+          </a>
+
+          <a href="#popular" class="btn btn-outline">
+            Anime Populer →
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ANIME CATALOG -->
     <section class="section" id="anime">
+
       <div class="section-heading">
-        <h2>Jelajahi <span>Anime</span></h2>
-        <input
-          id="search"
-          class="search-box"
-          type="search"
-          placeholder="Cari judul anime..."
-          aria-label="Cari anime"
-        >
+        <div>
+          <h2 class="section-title">
+            Jelajahi <span>Anime</span>
+          </h2>
+          <p class="section-subtitle">
+            Temukan anime yang ingin kamu jelajahi.
+          </p>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input
+            class="search-input"
+            type="search"
+            id="searchInput"
+            placeholder="Cari judul anime..."
+            aria-label="Cari judul anime"
+          >
+        </div>
       </div>
 
-      <div class="genres" id="genre">
-        <button class="genre active" data-genre="Semua">Semua</button>
-        <button class="genre" data-genre="Action">Action</button>
-        <button class="genre" data-genre="Adventure">Adventure</button>
-        <button class="genre" data-genre="Fantasy">Fantasy</button>
-        <button class="genre" data-genre="Romance">Romance</button>
-        <button class="genre" data-genre="Comedy">Comedy</button>
+      <!-- GENRE FILTER -->
+      <div class="genre-list" id="genre">
+        <button class="genre-btn active" data-genre="Semua">Semua</button>
+        <button class="genre-btn" data-genre="Action">Action</button>
+        <button class="genre-btn" data-genre="Adventure">Adventure</button>
+        <button class="genre-btn" data-genre="Fantasy">Fantasy</button>
+        <button class="genre-btn" data-genre="Romance">Romance</button>
+        <button class="genre-btn" data-genre="Comedy">Comedy</button>
+        <button class="genre-btn" data-genre="Drama">Drama</button>
       </div>
 
       <div class="anime-grid" id="animeGrid">
-        <article class="anime-card" data-title="One Piece" data-genre="Adventure">
-          <div class="poster">ONE PIECE</div>
+
+        <article class="anime-card" data-title="One Piece" data-genre="Adventure Action">
+          <div class="poster" style="--poster-bg:linear-gradient(145deg,#7441A8,#24123C)">
+            <span class="anime-label">Popular</span>
+            <div class="poster-art">
+              <strong>ONE PIECE</strong>
+              <small>GRAND ADVENTURE</small>
+            </div>
+          </div>
           <div class="anime-info">
             <h3>One Piece</h3>
-            <p>Adventure • Action</p>
+            <div class="anime-meta">Adventure • Action</div>
+            <div class="anime-rating">★ Anime pilihan</div>
           </div>
         </article>
 
-        <article class="anime-card" data-title="Naruto" data-genre="Action">
-          <div class="poster">NARUTO</div>
+        <article class="anime-card" data-title="Naruto" data-genre="Action Adventure">
+          <div class="poster" style="--poster-bg:linear-gradient(145deg,#C36A38,#421D37)">
+            <span class="anime-label">Popular</span>
+            <div class="poster-art">
+              <strong>NARUTO</strong>
+              <small>WAY OF NINJA</small>
+            </div>
+          </div>
           <div class="anime-info">
             <h3>Naruto</h3>
-            <p>Action • Adventure</p>
+            <div class="anime-meta">Action • Adventure</div>
+            <div class="anime-rating">★ Anime pilihan</div>
           </div>
         </article>
 
-        <article class="anime-card" data-title="Demon Slayer" data-genre="Action">
-          <div class="poster">DEMON SLAYER</div>
+        <article class="anime-card" data-title="Demon Slayer" data-genre="Action Fantasy">
+          <div class="poster" style="--poster-bg:linear-gradient(145deg,#367C83,#182C50)">
+            <span class="anime-label">Popular</span>
+            <div class="poster-art">
+              <strong>DEMON SLAYER</strong>
+              <small>THE DEMON HUNTER</small>
+            </div>
+          </div>
           <div class="anime-info">
             <h3>Demon Slayer</h3>
-            <p>Action • Fantasy</p>
+            <div class="anime-meta">Action • Fantasy</div>
+            <div class="anime-rating">★ Anime pilihan</div>
           </div>
         </article>
 
-        <article class="anime-card" data-title="Jujutsu Kaisen" data-genre="Fantasy">
-          <div class="poster">JUJUTSU KAISEN</div>
+        <article class="anime-card" data-title="Jujutsu Kaisen" data-genre="Action Fantasy">
+          <div class="poster" style="--poster-bg:linear-gradient(145deg,#59419A,#1A173D)">
+            <span class="anime-label">Popular</span>
+            <div class="poster-art">
+              <strong>JUJUTSU KAISEN</strong>
+              <small>CURSED ENERGY</small>
+            </div>
+          </div>
           <div class="anime-info">
             <h3>Jujutsu Kaisen</h3>
-            <p>Fantasy • Action</p>
+            <div class="anime-meta">Action • Fantasy</div>
+            <div class="anime-rating">★ Anime pilihan</div>
           </div>
         </article>
 
-        <article class="anime-card" data-title="Your Name" data-genre="Romance">
-          <div class="poster">YOUR NAME</div>
+        <article class="anime-card" data-title="Your Name" data-genre="Romance Drama">
+          <div class="poster" style="--poster-bg:linear-gradient(145deg,#D18A9E,#494B8A)">
+            <span class="anime-label">Movie</span>
+            <div class="poster-art">
+              <strong>YOUR NAME</strong>
+              <small>BEYOND THE STARS</small>
+            </div>
+          </div>
           <div class="anime-info">
             <h3>Your Name</h3>
-            <p>Romance • Fantasy</p>
+            <div class="anime-meta">Romance • Drama</div>
+            <div class="anime-rating">★ Anime pilihan</div>
           </div>
         </article>
 
-        <p class="empty" id="empty">Anime tidak ditemukan.</p>
+        <article class="anime-card" data-title="Spy x Family" data-genre="Comedy Action">
+          <div class="poster" style="--poster-bg:linear-gradient(145deg,#9C6D9B,#34365F)">
+            <span class="anime-label">Comedy</span>
+            <div class="poster-art">
+              <strong>SPY X FAMILY</strong>
+              <small>SECRET FAMILY</small>
+            </div>
+          </div>
+          <div class="anime-info">
+            <h3>Spy x Family</h3>
+            <div class="anime-meta">Comedy • Action</div>
+            <div class="anime-rating">★ Anime pilihan</div>
+          </div>
+        </article>
+
+        <article class="anime-card" data-title="Attack on Titan" data-genre="Action Drama">
+          <div class="poster" style="--poster-bg:linear-gradient(145deg,#73544D,#25213B)">
+            <span class="anime-label">Drama</span>
+            <div class="poster-art">
+              <strong>ATTACK ON TITAN</strong>
+              <small>FREEDOM</small>
+            </div>
+          </div>
+          <div class="anime-info">
+            <h3>Attack on Titan</h3>
+            <div class="anime-meta">Action • Drama</div>
+            <div class="anime-rating">★ Anime pilihan</div>
+          </div>
+        </article>
+
+        <article class="anime-card" data-title="Frieren" data-genre="Fantasy Adventure">
+          <div class="poster" style="--poster-bg:linear-gradient(145deg,#6D9F9A,#292C54)">
+            <span class="anime-label">Fantasy</span>
+            <div class="poster-art">
+              <strong>FRIEREN</strong>
+              <small>BEYOND JOURNEY</small>
+            </div>
+          </div>
+          <div class="anime-info">
+            <h3>Frieren</h3>
+            <div class="anime-meta">Fantasy • Adventure</div>
+            <div class="anime-rating">★ Anime pilihan</div>
+          </div>
+        </article>
+
+        <div class="empty-state" id="emptyState">
+          Anime tidak ditemukan. Coba kata kunci lain.
+        </div>
+
       </div>
     </section>
+
+    <!-- POPULAR -->
+    <section class="section" id="popular">
+
+      <div class="section-heading">
+        <div>
+          <h2 class="section-title">
+            Mengapa <span>NimeRaya?</span>
+          </h2>
+          <p class="section-subtitle">
+            Temukan pengalaman menjelajahi dunia anime.
+          </p>
+        </div>
+      </div>
+
+      <div class="feature-strip">
+
+        <div class="feature">
+          <div class="feature-icon">✦</div>
+          <h3>Katalog Anime</h3>
+          <p>Jelajahi berbagai judul anime dan temukan cerita favoritmu.</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">⌕</div>
+          <h3>Pencarian Mudah</h3>
+          <p>Temukan anime berdasarkan judul dan genre yang kamu sukai.</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">◈</div>
+          <h3>Tampilan Modern</h3>
+          <p>Nikmati desain yang nyaman untuk desktop maupun perangkat mobile.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-title">
+            About <span>NimeRaya</span>
+          </h2>
+          <p class="section-subtitle">
+            Your World of Anime.
+          </p>
+        </div>
+      </div>
+
+      <p style="max-width:760px;color:var(--muted);font-size:14px">
+        NimeRaya adalah platform informasi dan penjelajahan dunia anime.
+        Kami ingin membantu penggemar menemukan judul anime, mengenal
+        berbagai genre, dan mendapatkan informasi seputar anime favorit.
+      </p>
+    </section>
+
   </main>
 
-  <footer>
-    <strong>NimeRaya</strong> — Your World of Anime.
-    <br>
-    © 2026 NimeRaya. Informasi anime untuk para penggemar.
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-main">
+
+        <div class="footer-about">
+          <a href="#" class="logo">Nime<span>Raya</span></a>
+          <p>
+            Your World of Anime. Temukan cerita, karakter,
+            dan petualangan menarik dari dunia anime.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Navigasi</h4>
+          <a href="#">Beranda</a>
+          <a href="#anime">Daftar Anime</a>
+          <a href="#genre">Genre</a>
+          <a href="#about">Tentang Kami</a>
+        </div>
+
+        <div class="footer-links">
+          <h4>Informasi</h4>
+          <a href="#about">Tentang NimeRaya</a>
+          <a href="mailto:contact@nimeraya.com">Kontak</a>
+        </div>
+
+      </div>
+
+      <div class="copyright">
+        © 2026 NimeRaya. All rights reserved.
+      </div>
+
+    </div>
   </footer>
 
   <script>
-    const search = document.getElementById("search");
+    const searchInput = document.getElementById("searchInput");
     const cards = document.querySelectorAll(".anime-card");
-    const buttons = document.querySelectorAll(".genre");
-    const empty = document.getElementById("empty");
+    const genreButtons = document.querySelectorAll(".genre-btn");
+    const emptyState = document.getElementById("emptyState");
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
 
     let selectedGenre = "Semua";
 
     function filterAnime() {
-      const keyword = search.value.toLowerCase();
-      let visible = 0;
+      const keyword = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
 
       cards.forEach(card => {
         const title = card.dataset.title.toLowerCase();
-        const genre = card.dataset.genre;
-        const matchesSearch = title.includes(keyword);
+        const genres = card.dataset.genre.split(" ");
+
+        const matchesTitle = title.includes(keyword);
         const matchesGenre =
-          selectedGenre === "Semua" || genre === selectedGenre;
+          selectedGenre === "Semua" ||
+          genres.includes(selectedGenre);
 
-        const show = matchesSearch && matchesGenre;
-        card.style.display = show ? "" : "none";
+        const visible = matchesTitle && matchesGenre;
 
-        if (show) visible++;
+        card.style.display = visible ? "" : "none";
+
+        if (visible) visibleCount++;
       });
 
-      empty.style.display = visible ? "none" : "block";
+      emptyState.style.display =
+        visibleCount === 0 ? "block" : "none";
     }
 
-    search.addEventListener("input", filterAnime);
+    searchInput.addEventListener("input", filterAnime);
 
-    buttons.forEach(button => {
+    genreButtons.forEach(button => {
       button.addEventListener("click", () => {
-        buttons.forEach(item => item.classList.remove("active"));
+        genreButtons.forEach(item =>
+          item.classList.remove("active")
+        );
+
         button.classList.add("active");
         selectedGenre = button.dataset.genre;
+
         filterAnime();
       });
     });
+
+    menuButton.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+      });
+    });
   </script>
+
 </body>
 </html>
