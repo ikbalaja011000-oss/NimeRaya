@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="NimeRaya - Jelajahi dunia anime, temukan anime populer, rekomendasi, genre, dan informasi anime terbaru.">
+<meta name="description" content="NimeRaya - Jelajahi dunia anime, temukan anime populer, rekomendasi, sinopsis, dan informasi anime terbaru.">
 <meta name="theme-color" content="#100B20">
 <title>NimeRaya - Your World of Anime</title>
 
@@ -12,13 +12,12 @@
 :root {
   --bg: #100B20;
   --panel: #1B1230;
-  --panel2: #24183D;
   --purple: #8B5CF6;
   --light: #C4B5FD;
   --text: #F5F0FF;
   --muted: #B9ACD4;
   --gold: #FFD54A;
-  --border: #7140AE;
+  --border: #8050BD;
 }
 
 * {
@@ -27,13 +26,11 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background:
-    radial-gradient(ellipse at 50% 0%, #25113F 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 0%, #25113F 0%, transparent 48%),
     var(--bg);
   color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
@@ -46,7 +43,7 @@ a {
 }
 
 .container {
-  width: min(1120px, 90%);
+  width: min(1120px, 92%);
   margin: auto;
 }
 
@@ -56,13 +53,13 @@ header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(16, 11, 32, .94);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid rgba(167, 139, 250, .25);
+  background: rgba(16,11,32,.95);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(167,139,250,.25);
 }
 
 .navbar {
-  min-height: 64px;
+  min-height: 65px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -74,32 +71,36 @@ header {
   letter-spacing: -1.5px;
 }
 
-.logo span {
-  color: var(--purple);
-}
+.logo span { color: var(--purple); }
 
 .nav-links {
   display: flex;
-  gap: 32px;
   align-items: center;
+  gap: 32px;
 }
 
 .nav-links a {
-  color: #E7DDFB;
   font-size: 14px;
-  transition: .25s;
+  color: #E7DDFB;
+  transition: .2s;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
   color: var(--light);
+}
+
+.nav-links a.active {
+  border-bottom: 3px solid var(--purple);
+  padding-bottom: 8px;
 }
 
 .menu-toggle {
   display: none;
   color: white;
-  font-size: 26px;
-  border: 0;
   background: none;
+  border: 0;
+  font-size: 27px;
   cursor: pointer;
 }
 
@@ -107,73 +108,61 @@ header {
 
 .hero {
   min-height: 290px;
-  margin: 24px 0 28px;
-  border: 1px solid var(--border);
-  border-radius: 19px;
-  overflow: hidden;
+  margin: 24px 0 26px;
   position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 19px;
   background:
-    radial-gradient(circle at 78% 30%, #A855F7 0%, transparent 24%),
-    radial-gradient(circle at 85% 85%, #54258E 0%, transparent 35%),
-    linear-gradient(110deg, #211039 0%, #28124C 55%, #100B20 100%);
+    linear-gradient(90deg,
+      rgba(24,12,43,.99) 0%,
+      rgba(35,15,62,.95) 43%,
+      rgba(30,10,50,.28) 100%),
+    url("images/jujutsu.jpg") right center / auto 145% no-repeat,
+    #211039;
+  box-shadow: 0 8px 35px rgba(0,0,0,.2);
 }
 
 .hero::before {
-  content: "N";
-  position: absolute;
-  right: 9%;
-  top: -100px;
-  font-size: 440px;
-  font-weight: 900;
-  line-height: 1;
-  color: rgba(196, 181, 253, .07);
-  transform: rotate(-8deg);
-}
-
-.hero::after {
   content: "";
   position: absolute;
-  width: 330px;
-  height: 330px;
-  right: 10%;
-  top: -90px;
-  border-radius: 50%;
-  border: 1px solid rgba(196, 181, 253, .18);
-  box-shadow: 0 0 80px rgba(139, 92, 246, .2);
+  inset: 0;
+  background:
+    radial-gradient(circle at 75% 30%,
+      rgba(168,85,247,.35), transparent 35%);
+  pointer-events: none;
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  padding: 35px 42px;
-  max-width: 620px;
+  max-width: 600px;
+  padding: 35px 38px;
 }
 
 .hero-label {
   color: var(--light);
-  letter-spacing: 4px;
   font-size: 11px;
+  letter-spacing: 4px;
   font-weight: 800;
   margin-bottom: 10px;
 }
 
 .hero h1 {
-  font-size: clamp(35px, 5vw, 58px);
+  font-size: clamp(36px, 5vw, 58px);
   line-height: 1.02;
   letter-spacing: -2px;
-  margin-bottom: 13px;
+  margin-bottom: 14px;
 }
 
-.hero h1 span {
-  color: var(--light);
-}
+.hero h1 span { color: var(--light); }
 
 .hero p {
-  max-width: 490px;
-  color: #D4C8E9;
+  color: #E0D5F2;
   font-size: 14px;
+  max-width: 470px;
   margin-bottom: 20px;
 }
 
@@ -187,46 +176,43 @@ header {
   display: inline-block;
   padding: 11px 20px;
   border-radius: 9px;
-  font-weight: 700;
   font-size: 13px;
-  border: 1px solid var(--purple);
+  font-weight: 700;
   transition: .25s;
 }
 
 .btn-primary {
-  background: linear-gradient(120deg, #A855F7, #7C3AED);
-  box-shadow: 0 5px 22px rgba(139, 92, 246, .3);
+  color: white;
+  background: linear-gradient(120deg,#A855F7,#7C3AED);
+  box-shadow: 0 5px 22px rgba(139,92,246,.35);
 }
 
 .btn-outline {
-  background: rgba(20, 10, 35, .5);
+  border: 1px solid #D8C6FF;
+  background: rgba(20,10,35,.6);
 }
 
-.btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 7px 25px rgba(139, 92, 246, .4);
-}
+.btn:hover { transform: translateY(-3px); }
 
-/* SECTION */
+/* SECTION HEADING */
 
-.section {
-  padding: 8px 0 22px;
-}
+.section { padding: 8px 0 23px; }
 
 .section-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 18px;
-  margin-bottom: 15px;
+  margin-bottom: 16px;
 }
 
 .section-heading h2 {
-  font-size: 25px;
+  font-size: 26px;
   line-height: 1.3;
 }
 
-.section-heading h2 span {
+.section-heading h2 span,
+.about h2 span {
   color: var(--purple);
 }
 
@@ -236,51 +222,53 @@ header {
 }
 
 .search-box {
-  width: 290px;
+  width: 300px;
   max-width: 100%;
-  background: var(--panel);
-  border: 1px solid var(--border);
+  padding: 12px 15px;
   border-radius: 10px;
-  padding: 11px 14px;
+  border: 1px solid var(--border);
+  background: var(--panel);
   color: white;
   outline: none;
 }
 
 .search-box:focus {
   border-color: var(--light);
-  box-shadow: 0 0 12px rgba(139, 92, 246, .2);
+  box-shadow: 0 0 12px rgba(139,92,246,.2);
 }
+
+/* FILTER */
 
 .filters {
   display: flex;
-  gap: 9px;
   flex-wrap: wrap;
+  gap: 10px;
   margin-bottom: 17px;
 }
 
 .filter-btn {
-  padding: 7px 15px;
-  border: 1px solid #62408E;
+  padding: 7px 16px;
+  border: 1px solid #8050BD;
   border-radius: 30px;
   background: transparent;
   color: #E9DFFF;
-  cursor: pointer;
   font-size: 12px;
+  cursor: pointer;
   transition: .2s;
 }
 
 .filter-btn:hover,
 .filter-btn.active {
-  background: linear-gradient(120deg, #A855F7, #7C3AED);
-  border-color: var(--purple);
-  box-shadow: 0 0 14px rgba(139, 92, 246, .3);
+  background: linear-gradient(120deg,#A855F7,#7C3AED);
+  color: white;
+  box-shadow: 0 0 14px rgba(139,92,246,.3);
 }
 
-/* ANIME GRID */
+/* ANIME CARDS */
 
 .anime-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 14px;
 }
 
@@ -288,106 +276,52 @@ header {
   min-width: 0;
   overflow: hidden;
   background: var(--panel);
-  border: 1px solid #543779;
+  border: 1px solid #71469E;
   border-radius: 13px;
   transition: .25s;
 }
 
 .anime-card:hover {
   transform: translateY(-5px);
-  border-color: var(--purple);
-  box-shadow: 0 9px 25px rgba(139, 92, 246, .2);
+  border-color: var(--light);
+  box-shadow: 0 9px 25px rgba(139,92,246,.22);
 }
 
 .poster {
   height: 205px;
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
-  text-align: center;
-  padding: 15px;
-  background:
-    radial-gradient(circle at 50% 25%, rgba(255,255,255,.2), transparent 32%),
-    linear-gradient(145deg, #53318A, #1A1235);
+  background: #24183D;
 }
 
-.poster::before {
-  content: "";
-  position: absolute;
-  width: 155px;
-  height: 155px;
-  border: 1px solid rgba(255,255,255,.25);
-  border-radius: 50%;
-  box-shadow: 0 0 35px rgba(255,255,255,.12);
+.poster img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform .4s;
 }
 
-.poster::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 45%, rgba(10,5,22,.65));
-}
-
-.poster-title {
-  position: relative;
-  z-index: 2;
-  font-size: 20px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  text-shadow: 0 3px 10px #000;
-  text-transform: uppercase;
+.anime-card:hover .poster img {
+  transform: scale(1.06);
 }
 
 .poster-tag {
   position: absolute;
-  z-index: 3;
+  z-index: 2;
   top: 10px;
   left: 10px;
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: 20px;
-  background: #9333EA;
+  background: linear-gradient(120deg,#A855F7,#7C3AED);
   color: white;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
+  box-shadow: 0 3px 12px rgba(0,0,0,.3);
 }
 
-.poster.onepiece {
-  background: linear-gradient(145deg, #1878B9, #632D91 60%, #21123B);
-}
-
-.poster.naruto {
-  background: linear-gradient(145deg, #F59E0B, #B94C18 55%, #34152C);
-}
-
-.poster.demon {
-  background: linear-gradient(145deg, #0F766E, #1E3A8A 55%, #160D31);
-}
-
-.poster.jujutsu {
-  background: linear-gradient(145deg, #9333EA, #4C1D95 55%, #100B20);
-}
-
-.poster.yourname {
-  background: linear-gradient(145deg, #60A5FA, #A855F7 55%, #24103D);
-}
-
-.poster.spy {
-  background: linear-gradient(145deg, #D97706, #BE185D 55%, #25133D);
-}
-
-.poster.attack {
-  background: linear-gradient(145deg, #92400E, #7F1D1D 55%, #160D20);
-}
-
-.poster.frieren {
-  background: linear-gradient(145deg, #60A5FA, #A78BFA 55%, #21113B);
-}
-
-.anime-info {
-  padding: 10px 12px 12px;
-}
+.anime-info { padding: 10px 12px 12px; }
 
 .anime-info h3 {
   font-size: 14px;
@@ -395,52 +329,58 @@ header {
 }
 
 .anime-info p {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
 .anime-pick {
   display: block;
+  margin-top: 3px;
   color: var(--gold);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  margin-top: 4px;
 }
 
 .no-result {
   display: none;
-  color: var(--muted);
-  text-align: center;
-  padding: 30px 10px;
   grid-column: 1 / -1;
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
 }
 
 /* FEATURES */
 
 .features {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 16px;
   margin-top: 18px;
 }
 
 .feature-card {
   padding: 22px;
-  background: linear-gradient(145deg, #211438, #160F28);
-  border: 1px solid #62408E;
+  background: linear-gradient(145deg,#211438,#160F28);
+  border: 1px solid #71469E;
   border-radius: 13px;
+  transition: .25s;
+}
+
+.feature-card:hover {
+  border-color: var(--light);
+  transform: translateY(-3px);
 }
 
 .feature-icon {
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
+  width: 45px;
+  height: 45px;
   display: flex;
-  align-items: center;
   justify-content: center;
-  background: rgba(139, 92, 246, .18);
+  align-items: center;
+  border-radius: 50%;
+  background: rgba(139,92,246,.2);
   color: var(--light);
-  font-size: 22px;
+  font-size: 23px;
   margin-bottom: 10px;
 }
 
@@ -460,14 +400,7 @@ header {
   padding: 25px 0 35px;
 }
 
-.about h2 {
-  font-size: 23px;
-  margin-bottom: 3px;
-}
-
-.about h2 span {
-  color: var(--purple);
-}
+.about h2 { font-size: 25px; }
 
 .about .tagline {
   color: var(--light);
@@ -485,9 +418,11 @@ header {
 /* FOOTER */
 
 footer {
-  border-top: 1px solid #493064;
-  padding: 25px 0;
-  background: rgba(12, 7, 24, .65);
+  border-top: 1px solid #62408E;
+  padding: 25px 0 15px;
+  background:
+    linear-gradient(rgba(16,11,32,.9),rgba(16,11,32,.96)),
+    url("images/frieren.jpg") center 45% / cover no-repeat;
 }
 
 .footer-content {
@@ -497,17 +432,15 @@ footer {
 }
 
 .footer-title {
-  font-size: 21px;
+  font-size: 24px;
   font-weight: 900;
 }
 
-.footer-title span {
-  color: var(--purple);
-}
+.footer-title span { color: var(--purple); }
 
 .footer-column h4 {
-  font-size: 13px;
-  margin-bottom: 7px;
+  font-size: 14px;
+  margin-bottom: 8px;
 }
 
 .footer-column a {
@@ -516,47 +449,28 @@ footer {
   margin-right: 8px;
 }
 
-.footer-column a:hover {
-  color: var(--light);
-}
+.footer-column a:hover { color: var(--light); }
 
 .copyright {
+  border-top: 1px solid rgba(255,255,255,.1);
+  margin-top: 22px;
+  padding-top: 13px;
   text-align: center;
-  color: #817493;
+  color: #A99ABF;
   font-size: 11px;
-  margin-top: 25px;
-  padding-top: 15px;
-  border-top: 1px solid rgba(255,255,255,.06);
 }
 
 /* RESPONSIVE */
 
-@media (max-width: 850px) {
-  .anime-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .poster {
-    height: 190px;
-  }
-
-  .features {
-    grid-template-columns: 1fr;
-  }
+@media(max-width:850px) {
+  .anime-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .features { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 600px) {
-  .navbar {
-    min-height: 58px;
-  }
-
-  .logo {
-    font-size: 23px;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
+@media(max-width:600px) {
+  .navbar { min-height: 58px; }
+  .logo { font-size: 23px; }
+  .menu-toggle { display: block; }
 
   .nav-links {
     display: none;
@@ -572,74 +486,44 @@ footer {
     gap: 16px;
   }
 
-  .nav-links.show {
-    display: flex;
-  }
+  .nav-links.show { display: flex; }
 
   .hero {
-    min-height: 280px;
-    margin-top: 16px;
+    min-height: 300px;
+    background:
+      linear-gradient(90deg,rgba(24,12,43,.97),rgba(24,12,43,.7)),
+      url("images/jujutsu.jpg") center / cover no-repeat;
   }
 
-  .hero-content {
-    padding: 25px 20px;
-  }
-
-  .hero h1 {
-    font-size: 37px;
-  }
-
-  .hero p {
-    font-size: 12px;
-  }
+  .hero-content { padding: 25px 20px; }
+  .hero h1 { font-size: 38px; }
+  .hero p { font-size: 12px; }
 
   .section-heading {
     align-items: flex-start;
     flex-direction: column;
   }
 
-  .search-box {
-    width: 100%;
-  }
+  .search-box { width: 100%; }
 
   .anime-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 10px;
   }
 
-  .poster {
-    height: 180px;
-  }
-
-  .poster-title {
-    font-size: 16px;
-  }
-
-  .anime-info {
-    padding: 9px;
-  }
-
-  .anime-info h3 {
-    font-size: 13px;
-  }
+  .poster { height: 190px; }
+  .anime-info { padding: 9px; }
 
   .footer-content {
     grid-template-columns: 1fr 1fr;
   }
 
-  .footer-brand {
-    grid-column: 1 / -1;
-  }
+  .footer-brand { grid-column: 1 / -1; }
 }
 
-@media (max-width: 360px) {
-  .poster {
-    height: 150px;
-  }
-
-  .hero h1 {
-    font-size: 31px;
-  }
+@media(max-width:360px) {
+  .poster { height: 155px; }
+  .hero h1 { font-size: 32px; }
 }
 </style>
 </head>
@@ -655,7 +539,7 @@ footer {
     </button>
 
     <nav class="nav-links" id="navLinks">
-      <a href="#">Beranda</a>
+      <a href="#" class="active">Beranda</a>
       <a href="#anime">Daftar Anime</a>
       <a href="#anime">Genre</a>
       <a href="#about">Tentang</a>
@@ -677,8 +561,8 @@ footer {
 
       <p>
         Selamat datang di NimeRaya. Temukan informasi anime,
-        rekomendasi tontonan, sinopsis, dan berbagai cerita menarik
-        dari dunia anime.
+        rekomendasi tontonan, sinopsis, dan berbagai cerita
+        menarik dari dunia anime.
       </p>
 
       <div class="hero-buttons">
@@ -688,7 +572,7 @@ footer {
     </div>
   </section>
 
-  <!-- ANIME CATALOG -->
+  <!-- KATALOG -->
   <section class="section" id="anime">
 
     <div class="section-heading">
@@ -719,9 +603,9 @@ footer {
     <div class="anime-grid" id="animeGrid">
 
       <article class="anime-card" data-name="one piece" data-genre="adventure action">
-        <div class="poster onepiece">
+        <div class="poster">
           <span class="poster-tag">POPULAR</span>
-          <div class="poster-title">One Piece</div>
+          <img src="images/onepiece.jpg" alt="One Piece" loading="lazy">
         </div>
         <div class="anime-info">
           <h3>One Piece</h3>
@@ -731,9 +615,9 @@ footer {
       </article>
 
       <article class="anime-card" data-name="naruto" data-genre="action adventure">
-        <div class="poster naruto">
+        <div class="poster">
           <span class="poster-tag">POPULAR</span>
-          <div class="poster-title">Naruto</div>
+          <img src="images/naruto.jpg" alt="Naruto" loading="lazy">
         </div>
         <div class="anime-info">
           <h3>Naruto</h3>
@@ -743,9 +627,9 @@ footer {
       </article>
 
       <article class="anime-card" data-name="demon slayer" data-genre="action fantasy">
-        <div class="poster demon">
+        <div class="poster">
           <span class="poster-tag">POPULAR</span>
-          <div class="poster-title">Demon Slayer</div>
+          <img src="images/demon.jpg" alt="Demon Slayer" loading="lazy">
         </div>
         <div class="anime-info">
           <h3>Demon Slayer</h3>
@@ -755,9 +639,9 @@ footer {
       </article>
 
       <article class="anime-card" data-name="jujutsu kaisen" data-genre="action fantasy">
-        <div class="poster jujutsu">
+        <div class="poster">
           <span class="poster-tag">POPULAR</span>
-          <div class="poster-title">Jujutsu Kaisen</div>
+          <img src="images/jujutsu.jpg" alt="Jujutsu Kaisen" loading="lazy">
         </div>
         <div class="anime-info">
           <h3>Jujutsu Kaisen</h3>
@@ -767,9 +651,9 @@ footer {
       </article>
 
       <article class="anime-card" data-name="your name" data-genre="romance drama">
-        <div class="poster yourname">
+        <div class="poster">
           <span class="poster-tag">MOVIE</span>
-          <div class="poster-title">Your Name</div>
+          <img src="images/yourname.jpg" alt="Your Name" loading="lazy">
         </div>
         <div class="anime-info">
           <h3>Your Name</h3>
@@ -779,9 +663,9 @@ footer {
       </article>
 
       <article class="anime-card" data-name="spy x family" data-genre="comedy action">
-        <div class="poster spy">
+        <div class="poster">
           <span class="poster-tag">COMEDY</span>
-          <div class="poster-title">Spy x Family</div>
+          <img src="images/spy.jpg" alt="Spy x Family" loading="lazy">
         </div>
         <div class="anime-info">
           <h3>Spy x Family</h3>
@@ -791,9 +675,9 @@ footer {
       </article>
 
       <article class="anime-card" data-name="attack on titan" data-genre="action drama">
-        <div class="poster attack">
+        <div class="poster">
           <span class="poster-tag">DRAMA</span>
-          <div class="poster-title">Attack on Titan</div>
+          <img src="images/attack.jpg" alt="Attack on Titan" loading="lazy">
         </div>
         <div class="anime-info">
           <h3>Attack on Titan</h3>
@@ -803,9 +687,9 @@ footer {
       </article>
 
       <article class="anime-card" data-name="frieren" data-genre="fantasy adventure">
-        <div class="poster frieren">
+        <div class="poster">
           <span class="poster-tag">FANTASY</span>
-          <div class="poster-title">Frieren</div>
+          <img src="images/frieren.jpg" alt="Frieren" loading="lazy">
         </div>
         <div class="anime-info">
           <h3>Frieren</h3>
@@ -821,7 +705,7 @@ footer {
     </div>
   </section>
 
-  <!-- FEATURES -->
+  <!-- KEUNGGULAN -->
   <section class="section">
     <div class="section-heading">
       <div>
@@ -833,30 +717,21 @@ footer {
     <div class="features">
 
       <div class="feature-card">
-        <div class="feature-icon">☆</div>
+        <div class="feature-icon">★</div>
         <h3>Katalog Anime</h3>
-        <p>
-          Jelajahi berbagai judul anime dan temukan
-          cerita favoritmu.
-        </p>
+        <p>Jelajahi berbagai judul anime dan temukan cerita favoritmu.</p>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">⌕</div>
         <h3>Pencarian Mudah</h3>
-        <p>
-          Temukan anime berdasarkan judul dan genre
-          yang kamu sukai.
-        </p>
+        <p>Temukan anime berdasarkan judul dan genre yang kamu sukai.</p>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">▱</div>
         <h3>Tampilan Modern</h3>
-        <p>
-          Nikmati desain yang nyaman untuk desktop
-          maupun perangkat mobile.
-        </p>
+        <p>Nikmati desain yang nyaman untuk desktop maupun perangkat mobile.</p>
       </div>
 
     </div>
@@ -882,9 +757,7 @@ footer {
 
       <div class="footer-brand">
         <div class="footer-title">Nime<span>Raya</span></div>
-        <p style="color:#A99ABF;font-size:12px;">
-          Your World of Anime.
-        </p>
+        <p style="color:#B9ACD4;font-size:12px;">Your World of Anime.</p>
       </div>
 
       <div class="footer-column">
@@ -898,7 +771,6 @@ footer {
       <div class="footer-column">
         <h4>Informasi</h4>
         <a href="#about">Tentang NimeRaya</a>
-        <a href="mailto:contact@nimeraya.com">Kontak</a>
       </div>
 
     </div>
@@ -944,10 +816,8 @@ searchInput.addEventListener("input", filterAnime);
 filterButtons.forEach(button => {
   button.addEventListener("click", () => {
     filterButtons.forEach(item => item.classList.remove("active"));
-
     button.classList.add("active");
     activeGenre = button.dataset.filter;
-
     filterAnime();
   });
 });
