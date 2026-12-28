@@ -1,452 +1,977 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="NimeRaya - Jelajahi dunia anime, temukan anime populer, informasi, sinopsis, genre, karakter dan rekomendasi anime.">
 <meta name="theme-color" content="#100B20">
+<meta name="description" content="NimeRaya - Jelajahi katalog anime, informasi anime, genre, sinopsis, season, dan rekomendasi anime favorit.">
 <title>NimeRaya - Your World of Anime</title>
 
 <style>
-:root {
-  --bg:#100B20;
-  --panel:#1B1230;
-  --panel2:#24183D;
-  --purple:#8B5CF6;
-  --light:#C4B5FD;
-  --text:#F5F0FF;
-  --muted:#B9ACD4;
-  --gold:#FFD54A;
-  --border:#8050BD;
+:root{
+ --bg:#100B20;
+ --panel:#1B1230;
+ --panel2:#24183D;
+ --purple:#8B5CF6;
+ --light:#C4B5FD;
+ --text:#F5F0FF;
+ --muted:#B9ACD4;
+ --border:#8050BD;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.6;
+}
 button,input{font:inherit}
 button{cursor:pointer}
-a{color:inherit;text-decoration:none}
+a{text-decoration:none;color:inherit}
 .hidden{display:none!important}
 
-header{height:66px;border-bottom:1px solid rgba(196,181,253,.2);background:rgba(16,11,32,.96);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)}
-.nav{max-width:1200px;height:100%;margin:auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
+header{
+ height:68px;
+ background:rgba(16,11,32,.96);
+ border-bottom:1px solid rgba(196,181,253,.2);
+ position:sticky;
+ top:0;
+ z-index:50;
+ backdrop-filter:blur(12px);
+}
+.nav{
+ max-width:1200px;
+ height:100%;
+ margin:auto;
+ padding:0 22px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.logo{
+ font-size:27px;
+ font-weight:900;
+ letter-spacing:-1px;
+}
 .logo span{color:var(--purple)}
-.logo-icon{color:var(--purple);margin-right:7px}
-.nav-links{display:flex;gap:30px;align-items:center}
-.nav-links a{font-size:14px;color:#E7DDFB}
+.nav-links{display:flex;gap:28px}
+.nav-links a{
+ font-size:14px;
+ color:#E7DDFB;
+}
 .nav-links a:hover{color:var(--light)}
-.menu-button{display:none;color:white;border:1px solid var(--border);background:var(--panel);padding:7px 12px;border-radius:8px}
+.menu-button{
+ display:none;
+ background:var(--panel);
+ color:white;
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:7px 12px;
+}
 
-.container{max-width:1200px;margin:auto;padding:26px 22px 55px}
-.hero{min-height:300px;border:1px solid var(--border);border-radius:20px;overflow:hidden;display:flex;align-items:center;position:relative;background:linear-gradient(90deg,rgba(27,12,49,.98),rgba(35,14,62,.88),rgba(30,10,50,.12)),url("./images/Purple%20Moonlit%20Torii%20and%20Sorcerer.png") center/cover no-repeat;box-shadow:0 0 28px rgba(139,92,246,.12)}
-.hero-content{max-width:590px;padding:38px;position:relative;z-index:2}
-.eyebrow{font-size:11px;letter-spacing:4px;font-weight:bold;color:var(--light);margin-bottom:12px}
-.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.03;letter-spacing:-2px;margin-bottom:14px}
-.hero h1 span{color:var(--purple);display:block}
-.hero p{color:#E1D7F2;font-size:15px;max-width:470px}
-.hero-actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:10px;border:1px solid var(--border);color:white;background:transparent;font-weight:bold;transition:.2s}
-.btn-primary{background:linear-gradient(135deg,#A855F7,#7135D7);border-color:#A879FF;box-shadow:0 5px 18px rgba(139,92,246,.25)}
+.container{
+ max-width:1200px;
+ margin:auto;
+ padding:25px 22px 55px;
+}
+.hero{
+ min-height:320px;
+ display:flex;
+ align-items:center;
+ border:1px solid var(--border);
+ border-radius:19px;
+ overflow:hidden;
+ background:
+ linear-gradient(90deg,rgba(20,10,39,.98),rgba(28,13,50,.83),rgba(20,10,39,.25)),
+ url("./images/Purple%20Moonlit%20Torii%20and%20Sorcerer.png") center/cover no-repeat;
+}
+.hero-content{
+ max-width:620px;
+ padding:40px;
+}
+.eyebrow{
+ color:var(--light);
+ font-size:11px;
+ letter-spacing:4px;
+ font-weight:bold;
+ margin-bottom:12px;
+}
+.hero h1{
+ font-size:clamp(36px,5vw,58px);
+ line-height:1.08;
+ margin-bottom:15px;
+}
+.hero h1 span{color:var(--purple)}
+.hero p{
+ color:#E1D7F2;
+ font-size:15px;
+ max-width:490px;
+}
+.hero-actions{
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:23px;
+}
+.btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ padding:11px 19px;
+ border-radius:9px;
+ border:1px solid var(--border);
+ color:white;
+ background:transparent;
+ font-weight:bold;
+ transition:.2s;
+}
+.btn-primary{
+ background:linear-gradient(135deg,#A855F7,#7135D7);
+ border-color:#A879FF;
+}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
 
-.section{margin-top:34px}
-.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
-.section-heading h2{font-size:27px;line-height:1.2}
+.section{margin-top:36px}
+.section-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:20px;
+ margin-bottom:18px;
+}
+.section-heading h2{font-size:26px}
 .section-heading h2 span{color:var(--purple)}
-.section-heading p{font-size:14px;color:var(--muted);margin-top:5px}
-.search-box{width:min(330px,100%);display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:10px 14px}
-.search-box input{width:100%;background:transparent;border:0;outline:0;color:white;font-size:14px}
+.section-heading p{
+ color:var(--muted);
+ font-size:13px;
+ margin-top:4px;
+}
+.search-box{
+ width:min(340px,100%);
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:11px 14px;
+ border:1px solid var(--border);
+ border-radius:10px;
+ background:var(--panel);
+}
+.search-box input{
+ width:100%;
+ border:0;
+ outline:0;
+ background:transparent;
+ color:white;
+ font-size:14px;
+}
 .search-box input::placeholder{color:#A99BBF}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
-.filter-btn{border:1px solid var(--border);background:var(--panel);color:#E8DDFB;padding:8px 17px;border-radius:30px;font-size:13px}
-.filter-btn.active,.filter-btn:hover{background:var(--purple);color:white;border-color:var(--purple)}
 
-.anime-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.anime-card{background:var(--panel);border:1px solid var(--border);border-radius:15px;overflow:hidden;cursor:pointer;transition:.25s}
-.anime-card:hover{transform:translateY(-5px);box-shadow:0 9px 25px rgba(139,92,246,.2);border-color:var(--light)}
-.poster{height:235px;position:relative;overflow:hidden;background:var(--panel2)}
-.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}
-.anime-card:hover .poster img{transform:scale(1.04)}
-.tag{position:absolute;top:12px;left:12px;background:linear-gradient(135deg,#A855F7,#7135D7);padding:5px 12px;border-radius:20px;font-size:11px;font-weight:bold}
-.card-info{padding:13px}
-.card-info h3{font-size:16px;margin-bottom:3px}
-.card-info p{font-size:12px;color:var(--muted)}
-.favorite{font-size:12px;color:var(--gold);margin-top:5px}
-.no-results{grid-column:1/-1;padding:25px;background:var(--panel);border-radius:12px;color:var(--muted)}
+.catalog-tools{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-bottom:17px;
+}
+.filters{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+.filter-btn{
+ padding:8px 15px;
+ border:1px solid var(--border);
+ border-radius:25px;
+ background:var(--panel);
+ color:#E8DDFB;
+ font-size:12px;
+}
+.filter-btn.active,.filter-btn:hover{
+ background:var(--purple);
+ border-color:var(--purple);
+ color:white;
+}
+.result-count{
+ color:var(--muted);
+ font-size:12px;
+}
 
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.feature{padding:22px;background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:15px}
-.feature-icon{font-size:27px;color:var(--light)}
-.feature h3{margin:7px 0}
-.feature p{font-size:13px;color:var(--muted)}
-.about{margin-top:35px;padding:25px 0;background:linear-gradient(90deg,var(--bg),rgba(16,11,32,.72)),url("./images/Purple%20Moonlit%20Torii%20and%20Sorcerer.png") center/cover}
-.about p{max-width:750px;color:#D2C6E7;font-size:14px;margin-top:8px}
+.anime-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:16px;
+}
+.anime-card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:13px;
+ overflow:hidden;
+ cursor:pointer;
+ transition:.25s;
+}
+.anime-card:hover{
+ transform:translateY(-5px);
+ border-color:var(--light);
+ box-shadow:0 9px 25px rgba(139,92,246,.2);
+}
+.poster{
+ height:240px;
+ background:linear-gradient(135deg,#39205F,#17102B);
+ position:relative;
+ overflow:hidden;
+}
+.poster img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+ transition:.3s;
+}
+.anime-card:hover .poster img{transform:scale(1.05)}
+.poster-tag{
+ position:absolute;
+ left:10px;
+ top:10px;
+ padding:4px 10px;
+ background:linear-gradient(135deg,#A855F7,#7135D7);
+ border-radius:20px;
+ font-size:10px;
+ font-weight:bold;
+}
+.card-info{padding:12px}
+.card-info h3{
+ font-size:15px;
+ margin-bottom:3px;
+}
+.card-info p{
+ color:var(--muted);
+ font-size:11px;
+}
+.card-year{
+ color:var(--light);
+ font-size:11px;
+ margin-top:5px;
+}
+.no-results{
+ grid-column:1/-1;
+ padding:25px;
+ border:1px dashed var(--border);
+ border-radius:12px;
+ color:var(--muted);
+ text-align:center;
+ background:var(--panel);
+}
 
-.detail-page{min-height:70vh;animation:fadeIn .3s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.back-btn{border:1px solid var(--border);background:var(--panel);color:white;padding:9px 15px;border-radius:9px;margin-bottom:22px}
-.detail-hero{display:grid;grid-template-columns:300px 1fr;gap:30px;padding:25px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(135deg,var(--panel2),var(--panel))}
-.detail-poster{width:100%;max-height:430px;object-fit:cover;border-radius:12px;border:1px solid var(--border)}
-.detail-info h1{font-size:34px;margin-bottom:8px}
-.detail-meta{color:var(--light);font-size:14px;margin-bottom:15px}
-.detail-description{color:#E0D6EF;font-size:14px;margin:12px 0}
-.detail-label{color:var(--gold);font-weight:bold}
-.detail-section{margin-top:28px;padding:22px;border:1px solid var(--border);border-radius:15px;background:var(--panel)}
-.detail-section h2{font-size:22px;margin-bottom:12px}
+.feature-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+.feature{
+ padding:20px;
+ border:1px solid var(--border);
+ border-radius:13px;
+ background:linear-gradient(145deg,var(--panel2),var(--panel));
+}
+.feature-icon{
+ color:var(--light);
+ font-size:25px;
+}
+.feature h3{margin:6px 0}
+.feature p{
+ color:var(--muted);
+ font-size:13px;
+}
+.about{
+ margin-top:35px;
+ padding:25px;
+ border:1px solid var(--border);
+ border-radius:14px;
+ background:var(--panel);
+}
+.about p{
+ color:var(--muted);
+ font-size:14px;
+ margin-top:7px;
+ max-width:800px;
+}
 
-.detail-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-.fact-card{padding:13px;background:rgba(36,24,61,.78);border:1px solid rgba(128,80,189,.55);border-radius:10px;min-width:0}
-.fact-card small{display:block;color:var(--light);font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
-.fact-card strong{display:block;font-size:14px;overflow-wrap:anywhere}
-.detail-rating{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:20px;background:#302344;color:#F5D98A;border:1px solid #8050BD;font-size:12px;margin:8px 0}
-.detail-disclaimer{font-size:11px;color:var(--muted);margin-top:10px}
-
-.season-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
-.season-tab{background:var(--panel2);color:white;border:1px solid var(--border);padding:9px 16px;border-radius:8px}
-.season-tab.active{background:var(--purple);border-color:var(--purple)}
-.episode-list{display:grid;gap:10px}
-.episode-item{padding:14px 15px;background:var(--panel2);border:1px solid rgba(128,80,189,.45);border-radius:9px;display:flex;justify-content:space-between;gap:15px;align-items:center}
-.episode-item span{font-size:13px}
+/* HALAMAN DETAIL */
+.detail-page{animation:fadeIn .25s ease}
+@keyframes fadeIn{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.back-btn{
+ padding:9px 15px;
+ margin-bottom:20px;
+ border:1px solid var(--border);
+ border-radius:8px;
+ background:var(--panel);
+ color:white;
+}
+.detail-hero{
+ display:grid;
+ grid-template-columns:280px 1fr;
+ gap:27px;
+ padding:22px;
+ border:1px solid var(--border);
+ border-radius:15px;
+ background:linear-gradient(135deg,var(--panel2),var(--panel));
+}
+.detail-poster{
+ width:100%;
+ max-height:410px;
+ object-fit:cover;
+ border:1px solid var(--border);
+ border-radius:11px;
+}
+.detail-info h1{
+ font-size:32px;
+ margin-bottom:7px;
+}
+.detail-meta{
+ color:var(--light);
+ font-size:13px;
+}
+.detail-description{
+ color:#E0D6EF;
+ font-size:14px;
+ margin:13px 0;
+}
+.detail-rating{
+ display:inline-block;
+ padding:5px 11px;
+ margin-top:9px;
+ border-radius:20px;
+ background:#302344;
+ border:1px solid var(--border);
+ color:#F5D98A;
+ font-size:12px;
+}
+.detail-facts{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+ margin-top:17px;
+}
+.fact-card{
+ padding:12px;
+ background:rgba(36,24,61,.8);
+ border:1px solid rgba(128,80,189,.55);
+ border-radius:9px;
+}
+.fact-card small{
+ display:block;
+ color:var(--light);
+ font-size:10px;
+ text-transform:uppercase;
+ letter-spacing:1px;
+ margin-bottom:4px;
+}
+.fact-card strong{
+ display:block;
+ font-size:13px;
+ overflow-wrap:anywhere;
+}
+.detail-note{
+ color:var(--muted);
+ font-size:11px;
+ margin-top:10px;
+}
+.detail-section{
+ margin-top:25px;
+ padding:20px;
+ border:1px solid var(--border);
+ border-radius:14px;
+ background:var(--panel);
+}
+.detail-section h2{font-size:21px}
+.season-tabs{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin:15px 0;
+}
+.season-tab{
+ padding:9px 14px;
+ border:1px solid var(--border);
+ border-radius:8px;
+ background:var(--panel2);
+ color:white;
+ font-size:12px;
+}
+.season-tab.active{
+ background:var(--purple);
+ border-color:var(--purple);
+}
+.episode-empty{
+ padding:17px;
+ border:1px dashed var(--border);
+ border-radius:9px;
+ background:var(--panel2);
+ color:var(--muted);
+ font-size:13px;
+}
+.episode-list{display:grid;gap:9px}
+.episode-item{
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ padding:12px;
+ background:var(--panel2);
+ border:1px solid var(--border);
+ border-radius:8px;
+ font-size:13px;
+}
 .episode-item small{color:var(--muted)}
-.episode-note{color:var(--muted);font-size:13px;margin-top:12px}
-.episode-empty{padding:18px;background:var(--panel2);border:1px dashed var(--border);border-radius:10px;color:var(--muted);font-size:13px}
+.recommend-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:12px;
+ margin-top:15px;
+}
+.recommend-card{
+ background:var(--panel2);
+ border:1px solid var(--border);
+ border-radius:9px;
+ overflow:hidden;
+ cursor:pointer;
+}
+.recommend-card img{
+ width:100%;
+ height:135px;
+ object-fit:cover;
+ display:block;
+}
+.recommend-card strong{
+ display:block;
+ padding:9px;
+ font-size:12px;
+}
 
-/* KARAKTER UTAMA */
-.character-section{margin-top:28px;padding:22px;background:var(--panel);border:1px solid var(--border);border-radius:15px}
-.character-section h2{font-size:22px;margin-bottom:7px}
-.character-subtitle{color:var(--muted);font-size:13px;margin-bottom:18px}
-.character-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.character-card{display:flex;align-items:center;gap:12px;padding:14px;background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid rgba(128,80,189,.55);border-radius:12px;transition:.2s}
-.character-card:hover{transform:translateY(-3px);border-color:var(--light)}
-.character-avatar{width:48px;height:48px;flex-shrink:0;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#A855F7,#5426A5);color:white;font-size:17px;font-weight:900}
-.character-info h3{font-size:14px;margin-bottom:3px}
-.character-info span{color:var(--light);font-size:11px}
-.character-info p{color:var(--muted);font-size:11px;margin-top:4px}
-
-.modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(5,3,13,.88);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:18px}
+/* MODAL */
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:100;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+ background:rgba(5,3,13,.88);
+ backdrop-filter:blur(8px);
+}
 .modal.show{display:flex}
-.modal-box{width:min(760px,100%);max-height:90vh;overflow:auto;position:relative;display:grid;grid-template-columns:220px 1fr;gap:22px;padding:22px;background:linear-gradient(140deg,#24143D,#130D24);border:1px solid var(--purple);border-radius:17px;box-shadow:0 0 35px rgba(139,92,246,.2)}
-.modal-poster{width:100%;height:310px;object-fit:cover;border-radius:10px;border:1px solid var(--border)}
-.modal-info h2{color:var(--light);font-size:25px;margin:5px 0 12px}
-.modal-info p{font-size:13px;color:#DED4ED;margin:9px 0}
-.close-modal{position:absolute;right:12px;top:12px;width:32px;height:32px;border:1px solid var(--border);border-radius:50%;background:var(--panel);color:white;font-size:20px}
-.modal-info .btn{margin-top:12px}
+.modal-box{
+ position:relative;
+ width:min(720px,100%);
+ max-height:90vh;
+ overflow:auto;
+ display:grid;
+ grid-template-columns:210px 1fr;
+ gap:20px;
+ padding:22px;
+ background:linear-gradient(140deg,#24143D,#130D24);
+ border:1px solid var(--purple);
+ border-radius:15px;
+}
+.modal-poster{
+ width:100%;
+ height:290px;
+ object-fit:cover;
+ border-radius:9px;
+}
+.modal-info h2{
+ color:var(--light);
+ font-size:24px;
+ margin-bottom:10px;
+}
+.modal-info p{
+ color:#DED4ED;
+ font-size:13px;
+ margin:8px 0;
+}
+.close-modal{
+ position:absolute;
+ top:8px;
+ right:10px;
+ width:32px;
+ height:32px;
+ border:1px solid var(--border);
+ border-radius:50%;
+ background:var(--panel);
+ color:white;
+ font-size:20px;
+}
 
-footer{border-top:1px solid rgba(196,181,253,.2);padding:25px 22px;background:#0B0716}
-.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
-footer p,footer a{font-size:12px;color:var(--muted)}
-footer h3{margin-bottom:6px}
+footer{
+ padding:25px 22px;
+ background:#0B0716;
+ border-top:1px solid rgba(196,181,253,.2);
+}
+.footer-inner{
+ max-width:1200px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ gap:20px;
+ flex-wrap:wrap;
+}
+footer p{color:var(--muted);font-size:12px}
+footer h3{font-size:14px;margin-bottom:5px}
 
 @media(max-width:850px){
-  .anime-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .poster{height:210px}
+ .anime-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .poster{height:220px}
 }
 @media(max-width:650px){
-  .nav-links{display:none;position:absolute;top:66px;left:0;right:0;padding:20px;background:#160E27;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--border)}
-  .nav-links.open{display:flex}
-  .menu-button{display:block}
-  .container{padding:18px 14px 40px}
-  .hero{min-height:330px;background-position:60% center}
-  .hero-content{padding:24px}
-  .hero h1{font-size:39px}
-  .section-heading{align-items:flex-start;flex-direction:column}
-  .search-box{width:100%}
-  .anime-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-  .poster{height:190px}
-  .card-info{padding:10px}
-  .card-info h3{font-size:14px}
-  .features{grid-template-columns:1fr}
-  .detail-hero{grid-template-columns:1fr;padding:15px}
-  .detail-poster{max-height:400px;width:min(260px,100%);margin:auto}
-  .detail-info h1{font-size:27px}
-  .detail-facts{grid-template-columns:1fr}
-  .modal-box{grid-template-columns:1fr;padding:18px}
-  .modal-poster{width:min(220px,100%);height:260px;margin:auto}
-  .modal-info{padding-top:5px}
-  .character-grid{grid-template-columns:1fr}
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:68px;
+  left:0;
+  right:0;
+  padding:20px;
+  background:#160E27;
+  flex-direction:column;
+  border-bottom:1px solid var(--border);
+ }
+ .nav-links.open{display:flex}
+ .menu-button{display:block}
+ .container{padding:17px 13px 40px}
+ .hero{min-height:320px;background-position:60% center}
+ .hero-content{padding:22px}
+ .hero h1{font-size:39px}
+ .section-heading{align-items:flex-start;flex-direction:column}
+ .search-box{width:100%}
+ .anime-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .poster{height:190px}
+ .feature-grid{grid-template-columns:1fr}
+ .detail-hero{grid-template-columns:1fr;padding:15px}
+ .detail-poster{width:min(260px,100%);margin:auto}
+ .detail-info h1{font-size:27px}
+ .detail-facts{grid-template-columns:1fr}
+ .recommend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .modal-box{grid-template-columns:1fr}
+ .modal-poster{width:min(220px,100%);height:250px;margin:auto}
 }
 @media(max-width:380px){
-  .anime-grid{grid-template-columns:1fr}
-  .poster{height:270px}
+ .anime-grid{grid-template-columns:1fr}
+ .poster{height:260px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
-  <div class="nav">
-    <a href="#" class="logo" onclick="showHome();return false">
-      <span class="logo-icon">▶</span>Nime<span>Raya</span>
-    </a>
-    <nav class="nav-links" id="navLinks">
-      <a href="#" onclick="showHome();return false">Beranda</a>
-      <a href="#catalog" onclick="showHome()">Daftar Anime</a>
-      <a href="#catalog" onclick="showHome()">Genre</a>
-      <a href="#about" onclick="showHome()">Tentang</a>
-    </nav>
-    <button class="menu-button" onclick="toggleMenu()">☰</button>
-  </div>
+ <div class="nav">
+  <a href="#" class="logo" onclick="showHome();return false">Nime<span>Raya</span></a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#" onclick="showHome();return false">Beranda</a>
+   <a href="#catalog" onclick="goCatalog()">Katalog Anime</a>
+   <a href="#about" onclick="showHome()">Tentang</a>
+  </nav>
+  <button class="menu-button" onclick="toggleMenu()">☰</button>
+ </div>
 </header>
 
 <main class="container">
+
 <div id="homePage">
-  <section class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">YOUR WORLD OF ANIME</div>
-      <h1>Explore The World <span>Of Anime.</span></h1>
-      <p>Selamat datang di NimeRaya. Temukan informasi anime, rekomendasi tontonan, sinopsis, dan berbagai cerita menarik dari dunia anime.</p>
-      <div class="hero-actions">
-        <a href="#catalog" class="btn btn-primary">✦ Jelajahi Anime</a>
-        <a href="#catalog" class="btn">Anime Populer →</a>
-      </div>
-    </div>
-  </section>
 
-  <section class="section" id="catalog">
-    <div class="section-heading">
-      <div>
-        <h2>Jelajahi <span>Anime</span></h2>
-        <p>Temukan anime yang ingin kamu jelajahi.</p>
-      </div>
-      <div class="search-box">
-        <span>⌕</span>
-        <input id="searchInput" type="search" placeholder="Cari judul anime..." oninput="renderAnime()">
-      </div>
-    </div>
-    <div class="filters">
-      <button class="filter-btn active" onclick="setGenre('Semua',this)">Semua</button>
-      <button class="filter-btn" onclick="setGenre('Action',this)">Action</button>
-      <button class="filter-btn" onclick="setGenre('Adventure',this)">Adventure</button>
-      <button class="filter-btn" onclick="setGenre('Fantasy',this)">Fantasy</button>
-      <button class="filter-btn" onclick="setGenre('Romance',this)">Romance</button>
-      <button class="filter-btn" onclick="setGenre('Comedy',this)">Comedy</button>
-      <button class="filter-btn" onclick="setGenre('Drama',this)">Drama</button>
-    </div>
-    <div class="anime-grid" id="animeGrid"></div>
-  </section>
+ <section class="hero">
+  <div class="hero-content">
+   <div class="eyebrow">YOUR WORLD OF ANIME</div>
+   <h1>Explore The World <span>Of Anime.</span></h1>
+   <p>
+    Temukan dunia anime melalui katalog NimeRaya.
+    Jelajahi berbagai judul, genre, sinopsis, dan informasi anime favoritmu.
+   </p>
+   <div class="hero-actions">
+    <a href="#catalog" class="btn btn-primary">✦ Jelajahi Anime</a>
+    <a href="#catalog" class="btn">Lihat Katalog →</a>
+   </div>
+  </div>
+ </section>
 
-  <section class="section">
-    <div class="section-heading">
-      <div><h2>Mengapa <span>NimeRaya?</span></h2><p>Temukan pengalaman menjelajahi dunia anime.</p></div>
-    </div>
-    <div class="features">
-      <div class="feature"><div class="feature-icon">★</div><h3>Katalog Anime</h3><p>Jelajahi berbagai judul anime dan temukan cerita favoritmu.</p></div>
-      <div class="feature"><div class="feature-icon">⌕</div><h3>Pencarian Mudah</h3><p>Temukan anime berdasarkan judul dan genre yang kamu sukai.</p></div>
-      <div class="feature"><div class="feature-icon">▱</div><h3>Tampilan Modern</h3><p>Nikmati desain yang nyaman untuk desktop maupun perangkat mobile.</p></div>
-    </div>
-  </section>
+ <section class="section" id="catalog">
+  <div class="section-heading">
+   <div>
+    <h2>Jelajahi <span>Anime</span></h2>
+    <p>Temukan anime favoritmu dari berbagai genre.</p>
+   </div>
+   <div class="search-box">
+    <span>⌕</span>
+    <input id="searchInput" type="search" placeholder="Cari judul anime..." oninput="renderAnime()">
+   </div>
+  </div>
 
-  <section class="about" id="about">
-    <h2>About <span style="color:var(--purple)">NimeRaya</span></h2>
-    <p><i>Your World of Anime.</i></p>
-    <p>NimeRaya adalah platform informasi dan penjelajahan dunia anime. Kami ingin membantu penggemar menemukan judul anime, mengenal berbagai genre, dan mendapatkan informasi seputar anime favorit.</p>
-  </section>
+  <div class="catalog-tools">
+   <div class="filters" id="genreFilters"></div>
+   <div class="result-count" id="resultCount"></div>
+  </div>
+
+  <div class="anime-grid" id="animeGrid"></div>
+ </section>
+
+ <section class="section">
+  <div class="section-heading">
+   <div>
+    <h2>Jelajahi Nime<span>Raya</span></h2>
+    <p>Temukan informasi anime dengan mudah.</p>
+   </div>
+  </div>
+  <div class="feature-grid">
+   <div class="feature">
+    <div class="feature-icon">✦</div>
+    <h3>Katalog Anime</h3>
+    <p>Temukan berbagai judul anime dari beragam genre.</p>
+   </div>
+   <div class="feature">
+    <div class="feature-icon">⌕</div>
+    <h3>Pencarian Mudah</h3>
+    <p>Cari judul anime menggunakan fitur pencarian.</p>
+   </div>
+   <div class="feature">
+    <div class="feature-icon">▤</div>
+    <h3>Informasi Lengkap</h3>
+    <p>Lihat informasi anime, studio, season, dan episode.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="about" id="about">
+  <h2>About <span style="color:var(--purple)">NimeRaya</span></h2>
+  <p><b>Your World of Anime.</b></p>
+  <p>
+   NimeRaya merupakan katalog informasi anime untuk membantu
+   penggemar menemukan judul, mengenal genre, dan menjelajahi
+   berbagai cerita dari dunia anime.
+  </p>
+ </section>
+
 </div>
 
 <section id="detailPage" class="detail-page hidden">
-  <button class="back-btn" onclick="showHome()">← Kembali ke Katalog</button>
-  <div id="detailContent"></div>
+ <button class="back-btn" onclick="showHome()">← Kembali ke Katalog</button>
+ <div id="detailContent"></div>
 </section>
+
 </main>
 
 <footer>
-  <div class="footer-inner">
-    <div><div class="logo">▶ Nime<span>Raya</span></div><p>Your World of Anime.</p></div>
-    <div><h3>Navigasi</h3><p><a href="#" onclick="showHome();return false">Beranda</a> | <a href="#catalog" onclick="showHome()">Daftar Anime</a> | <a href="#about" onclick="showHome()">Tentang</a></p></div>
-    <div><h3>Informasi</h3><p>NimeRaya - Anime Information Portal</p><p>© <span id="year"></span> NimeRaya. All Rights Reserved.</p></div>
+ <div class="footer-inner">
+  <div>
+   <div class="logo">Nime<span>Raya</span></div>
+   <p>Your World of Anime.</p>
   </div>
+  <div>
+   <h3>Navigasi</h3>
+   <p><a href="#" onclick="showHome();return false">Beranda</a></p>
+   <p><a href="#catalog" onclick="goCatalog()">Katalog Anime</a></p>
+  </div>
+  <div>
+   <h3>Informasi</h3>
+   <p>Anime Information Portal</p>
+   <p>© <span id="year"></span> NimeRaya</p>
+  </div>
+ </div>
 </footer>
 
 <div class="modal" id="animeModal" onclick="closeModalOutside(event)">
-  <div class="modal-box">
-    <button class="close-modal" onclick="closeModal()">×</button>
-    <img id="modalPoster" class="modal-poster" src="" alt="Poster anime">
-    <div class="modal-info">
-      <h2 id="modalTitle"></h2>
-      <p><span class="detail-label">Tahun rilis:</span> <span id="modalYear"></span></p>
-      <p><span class="detail-label">Genre:</span> <span id="modalGenre"></span></p>
-      <p><b>Studio:</b> <span id="modalStudio"></span></p>
-      <p><b>Sinopsis:</b></p><p id="modalSynopsis"></p>
-      <p><b>Status:</b> <span id="modalStatus"></span></p>
-      <button class="btn btn-primary" id="modalDetailButton">Lihat Detail Lengkap →</button>
-    </div>
+ <div class="modal-box">
+  <button class="close-modal" onclick="closeModal()">×</button>
+  <img class="modal-poster" id="modalPoster" src="" alt="Poster anime">
+  <div class="modal-info">
+   <h2 id="modalTitle"></h2>
+   <p><b>Tahun:</b> <span id="modalYear"></span></p>
+   <p><b>Genre:</b> <span id="modalGenre"></span></p>
+   <p><b>Studio:</b> <span id="modalStudio"></span></p>
+   <p><b>Sinopsis:</b></p>
+   <p id="modalSynopsis"></p>
+   <p><b>Status:</b> <span id="modalStatus"></span></p>
+   <button class="btn btn-primary" id="modalDetailButton">Lihat Detail Lengkap →</button>
   </div>
+ </div>
 </div>
 
 <script>
-const animeData = [
-{
- id:"onepiece",title:"One Piece",altTitle:"ワンピース",image:"images/onepice.jpg",
- year:"1999",premiere:"20 Oktober 1999",studio:"Toei Animation",
- episodeInfo:"Berjalan — jumlah episode terus bertambah",rating:"Belum ditetapkan",
- genre:["Adventure","Action","Fantasy"],status:"Berjalan",badge:"POPULAR",
- synopsis:"Monkey D. Luffy memulai perjalanan sebagai bajak laut untuk menemukan harta karun legendaris One Piece dan mewujudkan impiannya menjadi Raja Bajak Laut.",
- seasons:["East Blue Saga","Alabasta Saga","Sky Island Saga","Water 7 & Enies Lobby Saga","Thriller Bark Saga","Summit War Saga","Fish-Man Island Saga","Dressrosa Saga","Whole Cake Island Saga","Wano Country Saga","Egghead Saga"].map(name=>({name,episodes:[]}))
-},
-{
- id:"naruto",title:"Naruto",altTitle:"ナルト",image:"images/naruto.jpg",
- year:"2002",premiere:"3 Oktober 2002",studio:"Pierrot",
- episodeInfo:"Naruto: 220 episode • Shippuden: 500 episode",rating:"Belum ditetapkan",
- genre:["Action","Adventure"],status:"Selesai",badge:"POPULAR",
- synopsis:"Naruto Uzumaki adalah seorang ninja muda yang berjuang mendapatkan pengakuan dari desanya. Ia memiliki impian besar untuk menjadi Hokage.",
- seasons:[{name:"Naruto",episodes:[]},{name:"Naruto Shippuden",episodes:[]}]
-},
-{
- id:"demon",title:"Demon Slayer",altTitle:"Kimetsu no Yaiba",image:"images/demon.jpg",
- year:"2019",premiere:"6 April 2019",studio:"ufotable",
- episodeInfo:"Serial TV dan film — rincian episode per arc",rating:"Belum ditetapkan",
- genre:["Action","Fantasy"],status:"Berlanjut melalui proyek film",badge:"POPULAR",
- synopsis:"Tanjiro Kamado menjalani perjalanan sebagai pembasmi iblis setelah keluarganya mengalami tragedi dan adiknya Nezuko berubah menjadi iblis.",
- seasons:["Tanjiro Kamado, Unwavering Resolve","Mugen Train","Entertainment District","Swordsmith Village","Hashira Training","Infinity Castle — Film"].map(name=>({name,episodes:[]}))
-},
-{
- id:"jujutsu",title:"Jujutsu Kaisen",altTitle:"呪術廻戦",image:"images/jujutsu.jpg",
- year:"2020",premiere:"3 Oktober 2020",studio:"MAPPA",
- episodeInfo:"Season 1: 24 • Season 2: 23 • proyek lanjutan sesuai jadwal rilis",rating:"Belum ditetapkan",
- genre:["Action","Fantasy"],status:"Berlanjut",badge:"POPULAR",
- synopsis:"Yuji Itadori terlibat dalam dunia kutukan setelah menelan benda terkutuk yang sangat kuat. Ia kemudian bergabung dengan sekolah jujutsu.",
- seasons:[{name:"Season 1",episodes:[]},{name:"Jujutsu Kaisen 0 — Film",episodes:[]},{name:"Season 2",episodes:[]},{name:"The Culling Game",episodes:[]}]
-},
-{
- id:"yourname",title:"Your Name",altTitle:"Kimi no Na wa",image:"images/yourname.jpg",
- year:"2016",premiere:"26 Agustus 2016 (Jepang)",studio:"CoMix Wave Films",
- episodeInfo:"Film • durasi sekitar 106 menit",rating:"Belum ditetapkan",
- genre:["Romance","Drama"],status:"Film selesai",badge:"MOVIE",
- synopsis:"Dua remaja yang tidak saling mengenal mengalami kejadian misterius ketika mereka mulai bertukar tubuh dan berusaha menemukan satu sama lain.",
- seasons:[{name:"Film",episodes:[]}]
-},
-{
- id:"spy",title:"Spy x Family",altTitle:"スパイファミリー",image:"images/spy.jpg",
- year:"2022",premiere:"9 April 2022",studio:"WIT Studio & CloverWorks",
- episodeInfo:"Season 1: 25 • Season 2: 12 • Season 3: 13",rating:"Belum ditetapkan",
- genre:["Comedy","Action"],status:"Berlanjut",badge:"COMEDY",
- synopsis:"Seorang mata-mata menjalankan misi rahasia dengan membentuk keluarga palsu. Tanpa ia ketahui, anggota keluarganya masing-masing menyimpan rahasia.",
- seasons:[{name:"Season 1",episodes:[]},{name:"Season 2",episodes:[]},{name:"Season 3",episodes:[]}]
-},
-{
- id:"attack",title:"Attack on Titan",altTitle:"Shingeki no Kyojin",image:"images/attack.jpg",
- year:"2013",premiere:"7 April 2013",studio:"WIT Studio (awal) • MAPPA (Final Season)",
- episodeInfo:"Serial utama selesai • 4 season",rating:"Belum ditetapkan",
- genre:["Action","Drama"],status:"Selesai",badge:"DRAMA",
- synopsis:"Eren Yeager dan teman-temannya hidup di dunia yang dikelilingi tembok besar untuk melindungi manusia dari ancaman para Titan.",
- seasons:[{name:"Season 1",episodes:[]},{name:"Season 2",episodes:[]},{name:"Season 3",episodes:[]},{name:"The Final Season",episodes:[]},{name:"The Final Chapters — Special",episodes:[]}]
-},
-{
- id:"frieren",title:"Frieren",altTitle:"Frieren: Beyond Journey’s End",image:"images/frieren.jpg",
- year:"2023",premiere:"29 September 2023",studio:"MADHOUSE",
- episodeInfo:"Season 1: 28 • Season 2: data episode perlu diverifikasi",rating:"Belum ditetapkan",
- genre:["Fantasy","Adventure"],status:"Berlanjut",badge:"FANTASY",
- synopsis:"Setelah petualangan mengalahkan Raja Iblis berakhir, Frieren memulai perjalanan baru untuk memahami manusia, waktu, dan kenangan.",
- seasons:[{name:"Season 1",episodes:[]},{name:"Season 2",episodes:[]}]
-}
-];
 
-/* DATA KARAKTER */
-const characterData = {
- onepiece:[
-  {name:"Monkey D. Luffy",role:"Kapten Bajak Laut Topi Jerami",description:"Memiliki impian menjadi Raja Bajak Laut."},
-  {name:"Roronoa Zoro",role:"Pendekar Pedang",description:"Bercita-cita menjadi pendekar pedang terhebat."},
-  {name:"Nami",role:"Navigator",description:"Navigator cerdas yang ahli membaca cuaca."},
-  {name:"Sanji",role:"Koki Kapal",description:"Koki yang memiliki kemampuan bertarung dengan kaki."},
-  {name:"Usopp",role:"Penembak Jitu",description:"Anggota kru dengan keahlian menembak."},
-  {name:"Tony Tony Chopper",role:"Dokter Kapal",description:"Dokter rusa kutub yang bergabung dengan kru."}
- ],
- naruto:[
-  {name:"Naruto Uzumaki",role:"Ninja Konoha",description:"Ninja yang bercita-cita menjadi Hokage."},
-  {name:"Sasuke Uchiha",role:"Ninja Konoha",description:"Anggota klan Uchiha dengan kemampuan kuat."},
-  {name:"Sakura Haruno",role:"Ninja Medis",description:"Ninja dengan kemampuan medis dan kekuatan fisik."},
-  {name:"Kakashi Hatake",role:"Guru Tim 7",description:"Jōnin yang dikenal sebagai Copy Ninja."}
- ],
- demon:[
-  {name:"Tanjiro Kamado",role:"Pembasmi Iblis",description:"Pemuda yang berjuang menyelamatkan adiknya."},
-  {name:"Nezuko Kamado",role:"Iblis",description:"Adik Tanjiro yang masih mempertahankan sisi kemanusiaannya."},
-  {name:"Zenitsu Agatsuma",role:"Pembasmi Iblis",description:"Menguasai teknik Pernapasan Petir."},
-  {name:"Inosuke Hashibira",role:"Pembasmi Iblis",description:"Petarung agresif dengan topeng kepala babi."}
- ],
- jujutsu:[
-  {name:"Yuji Itadori",role:"Penyihir Jujutsu",description:"Memiliki kekuatan fisik luar biasa."},
-  {name:"Megumi Fushiguro",role:"Penyihir Jujutsu",description:"Menggunakan teknik Sepuluh Bayangan."},
-  {name:"Nobara Kugisaki",role:"Penyihir Jujutsu",description:"Bertarung menggunakan palu dan paku."},
-  {name:"Satoru Gojo",role:"Guru Jujutsu",description:"Penyihir dengan kemampuan luar biasa."}
- ],
- yourname:[
-  {name:"Taki Tachibana",role:"Karakter Utama",description:"Remaja laki-laki yang tinggal di Tokyo."},
-  {name:"Mitsuha Miyamizu",role:"Karakter Utama",description:"Remaja perempuan yang tinggal di desa Itomori."}
- ],
- spy:[
-  {name:"Loid Forger",role:"Ayah / Mata-mata",description:"Mata-mata yang menjalankan misi rahasia."},
-  {name:"Yor Forger",role:"Ibu / Pembunuh",description:"Pembunuh profesional dengan identitas rahasia."},
-  {name:"Anya Forger",role:"Anak / Esper",description:"Anak kecil yang memiliki kemampuan membaca pikiran."},
-  {name:"Bond Forger",role:"Anjing Keluarga",description:"Anjing yang memiliki kemampuan melihat masa depan."}
- ],
- attack:[
-  {name:"Eren Yeager",role:"Karakter Utama",description:"Pemuda yang ingin membebaskan umat manusia."},
-  {name:"Mikasa Ackerman",role:"Prajurit",description:"Petarung tangguh yang melindungi orang terdekatnya."},
-  {name:"Armin Arlert",role:"Prajurit Strategis",description:"Memiliki kecerdasan dan kemampuan strategi."},
-  {name:"Levi Ackerman",role:"Kapten",description:"Dikenal sebagai salah satu prajurit terkuat."}
- ],
- frieren:[
-  {name:"Frieren",role:"Penyihir Elf",description:"Penyihir elf yang melakukan perjalanan memahami manusia."},
-  {name:"Fern",role:"Penyihir",description:"Murid Frieren yang berbakat dalam sihir."},
-  {name:"Stark",role:"Prajurit",description:"Petarung muda yang menggunakan kapak."},
-  {name:"Himmel",role:"Pahlawan",description:"Pahlawan yang pernah berpetualang bersama Frieren."}
+/*
+==================================================
+DATA KATALOG NIMERAYA
+
+Untuk menambahkan anime baru:
+1. Salin satu objek anime di dalam daftar animeData.
+2. Ganti id, judul, poster, tahun, studio, genre, dan sinopsis.
+3. Tambahkan data season sesuai anime.
+4. Pastikan nama file poster sudah ada di folder images.
+
+==================================================
+*/
+
+const animeData = [
+
+{
+ id:"onepiece",
+ title:"One Piece",
+ altTitle:"ワンピース",
+ image:"images/onepice.jpg",
+ year:"1999",
+ premiere:"20 Oktober 1999",
+ studio:"Toei Animation",
+ rating:"Belum ditetapkan",
+ genre:["Adventure","Action","Fantasy"],
+ status:"Berjalan",
+ badge:"POPULAR",
+ synopsis:"Monkey D. Luffy memulai perjalanan sebagai bajak laut untuk menemukan harta karun legendaris One Piece dan mewujudkan impiannya menjadi Raja Bajak Laut.",
+ seasons:[
+  {name:"East Blue Saga",episodes:[]},
+  {name:"Alabasta Saga",episodes:[]},
+  {name:"Sky Island Saga",episodes:[]},
+  {name:"Water 7 & Enies Lobby Saga",episodes:[]},
+  {name:"Thriller Bark Saga",episodes:[]},
+  {name:"Summit War Saga",episodes:[]},
+  {name:"Fish-Man Island Saga",episodes:[]},
+  {name:"Dressrosa Saga",episodes:[]},
+  {name:"Whole Cake Island Saga",episodes:[]},
+  {name:"Wano Country Saga",episodes:[]},
+  {name:"Egghead Saga",episodes:[]}
  ]
-};
+},
+
+{
+ id:"naruto",
+ title:"Naruto",
+ altTitle:"ナルト",
+ image:"images/naruto.jpg",
+ year:"2002",
+ premiere:"3 Oktober 2002",
+ studio:"Pierrot",
+ rating:"Belum ditetapkan",
+ genre:["Action","Adventure"],
+ status:"Selesai",
+ badge:"POPULAR",
+ synopsis:"Naruto Uzumaki adalah ninja muda yang berjuang mendapatkan pengakuan dari desanya dan memiliki impian menjadi Hokage.",
+ seasons:[
+  {name:"Naruto",episodes:[]},
+  {name:"Naruto Shippuden",episodes:[]}
+ ]
+},
+
+{
+ id:"demon",
+ title:"Demon Slayer",
+ altTitle:"Kimetsu no Yaiba",
+ image:"images/demon.jpg",
+ year:"2019",
+ premiere:"6 April 2019",
+ studio:"ufotable",
+ rating:"Belum ditetapkan",
+ genre:["Action","Fantasy"],
+ status:"Berlanjut melalui proyek film",
+ badge:"POPULAR",
+ synopsis:"Tanjiro Kamado menjalani perjalanan sebagai pembasmi iblis setelah keluarganya mengalami tragedi dan adiknya Nezuko berubah menjadi iblis.",
+ seasons:[
+  {name:"Unwavering Resolve Arc",episodes:[]},
+  {name:"Mugen Train Arc",episodes:[]},
+  {name:"Entertainment District Arc",episodes:[]},
+  {name:"Swordsmith Village Arc",episodes:[]},
+  {name:"Hashira Training Arc",episodes:[]},
+  {name:"Infinity Castle",episodes:[]}
+ ]
+},
+
+{
+ id:"jujutsu",
+ title:"Jujutsu Kaisen",
+ altTitle:"呪術廻戦",
+ image:"images/jujutsu.jpg",
+ year:"2020",
+ premiere:"3 Oktober 2020",
+ studio:"MAPPA",
+ rating:"Belum ditetapkan",
+ genre:["Action","Fantasy"],
+ status:"Berlanjut",
+ badge:"POPULAR",
+ synopsis:"Yuji Itadori terlibat dalam dunia kutukan setelah menelan benda terkutuk yang sangat kuat. Ia kemudian bergabung dengan sekolah jujutsu.",
+ seasons:[
+  {name:"Season 1",episodes:[]},
+  {name:"Jujutsu Kaisen 0 - Film",episodes:[]},
+  {name:"Season 2",episodes:[]},
+  {name:"The Culling Game",episodes:[]}
+ ]
+},
+
+{
+ id:"yourname",
+ title:"Your Name",
+ altTitle:"Kimi no Na wa",
+ image:"images/yourname.jpg",
+ year:"2016",
+ premiere:"26 Agustus 2016",
+ studio:"CoMix Wave Films",
+ rating:"Belum ditetapkan",
+ genre:["Romance","Drama"],
+ status:"Film selesai",
+ badge:"MOVIE",
+ synopsis:"Dua remaja yang tidak saling mengenal mengalami kejadian misterius ketika mereka mulai bertukar tubuh dan berusaha menemukan satu sama lain.",
+ seasons:[
+  {name:"Film",episodes:[]}
+ ]
+},
+
+{
+ id:"spy",
+ title:"Spy x Family",
+ altTitle:"スパイファミリー",
+ image:"images/spy.jpg",
+ year:"2022",
+ premiere:"9 April 2022",
+ studio:"WIT Studio & CloverWorks",
+ rating:"Belum ditetapkan",
+ genre:["Comedy","Action"],
+ status:"Berlanjut",
+ badge:"COMEDY",
+ synopsis:"Seorang mata-mata menjalankan misi rahasia dengan membentuk keluarga palsu. Tanpa ia ketahui, anggota keluarganya masing-masing menyimpan rahasia.",
+ seasons:[
+  {name:"Season 1",episodes:[]},
+  {name:"Season 2",episodes:[]},
+  {name:"Season 3",episodes:[]}
+ ]
+},
+
+{
+ id:"attack",
+ title:"Attack on Titan",
+ altTitle:"Shingeki no Kyojin",
+ image:"images/attack.jpg",
+ year:"2013",
+ premiere:"7 April 2013",
+ studio:"WIT Studio dan MAPPA",
+ rating:"Belum ditetapkan",
+ genre:["Action","Drama"],
+ status:"Selesai",
+ badge:"DRAMA",
+ synopsis:"Eren Yeager dan teman-temannya hidup di dunia yang dikelilingi tembok besar untuk melindungi manusia dari ancaman para Titan.",
+ seasons:[
+  {name:"Season 1",episodes:[]},
+  {name:"Season 2",episodes:[]},
+  {name:"Season 3",episodes:[]},
+  {name:"The Final Season",episodes:[]},
+  {name:"The Final Chapters",episodes:[]}
+ ]
+},
+
+{
+ id:"frieren",
+ title:"Frieren",
+ altTitle:"Frieren: Beyond Journey's End",
+ image:"images/frieren.jpg",
+ year:"2023",
+ premiere:"29 September 2023",
+ studio:"MADHOUSE",
+ rating:"Belum ditetapkan",
+ genre:["Fantasy","Adventure"],
+ status:"Berlanjut",
+ badge:"FANTASY",
+ synopsis:"Setelah petualangan mengalahkan Raja Iblis berakhir, Frieren memulai perjalanan baru untuk memahami manusia, waktu, dan kenangan.",
+ seasons:[
+  {name:"Season 1",episodes:[]},
+  {name:"Season 2",episodes:[]}
+ ]
+}
+
+];
 
 let selectedGenre="Semua";
 let currentAnime=null;
 let currentSeasonIndex=0;
 
+/* MEMBANGUN FILTER GENRE OTOMATIS */
+
+function renderFilters(){
+ const genres=["Semua",...new Set(animeData.flatMap(a=>a.genre))];
+ document.getElementById("genreFilters").innerHTML=genres.map(genre=>`
+  <button class="filter-btn ${genre===selectedGenre?"active":""}"
+   onclick="setGenre('${genre}')">${genre}</button>
+ `).join("");
+}
+
+/* KATALOG */
+
 function renderAnime(){
  const grid=document.getElementById("animeGrid");
  const search=document.getElementById("searchInput").value.toLowerCase().trim();
- const filtered=animeData.filter(anime=>
-  (anime.title.toLowerCase().includes(search)||anime.altTitle.toLowerCase().includes(search)) &&
-  (selectedGenre==="Semua"||anime.genre.includes(selectedGenre))
- );
+
+ const filtered=animeData.filter(anime=>{
+  const matchesSearch=
+   anime.title.toLowerCase().includes(search) ||
+   anime.altTitle.toLowerCase().includes(search);
+
+  const matchesGenre=
+   selectedGenre==="Semua" ||
+   anime.genre.includes(selectedGenre);
+
+  return matchesSearch&&matchesGenre;
+ });
+
+ document.getElementById("resultCount").textContent=
+  filtered.length+" anime ditemukan";
+
  if(!filtered.length){
   grid.innerHTML='<div class="no-results">Anime tidak ditemukan. Coba kata kunci lain.</div>';
   return;
  }
+
  grid.innerHTML=filtered.map(anime=>`
   <article class="anime-card" onclick="openAnime('${anime.id}')">
    <div class="poster">
     <img src="${anime.image}" alt="${anime.title}" loading="lazy"
-     onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#39205f,#17102b)'">
-    <span class="tag">${anime.badge}</span>
+     onerror="this.style.display='none'">
+    <span class="poster-tag">${anime.badge}</span>
    </div>
    <div class="card-info">
     <h3>${anime.title}</h3>
     <p>${anime.genre.join(" · ")}</p>
-    <div class="favorite">★ Anime pilihan</div>
+    <div class="card-year">${anime.year}</div>
    </div>
   </article>
  `).join("");
 }
 
-function setGenre(genre,button){
+function setGenre(genre){
  selectedGenre=genre;
- document.querySelectorAll(".filter-btn").forEach(btn=>btn.classList.remove("active"));
- button.classList.add("active");
+ renderFilters();
  renderAnime();
 }
 
+/* POPUP DETAIL */
+
 function openAnime(id){
- const anime=animeData.find(item=>item.id===id);
+ const anime=animeData.find(a=>a.id===id);
  if(!anime)return;
+
  currentAnime=anime;
+
  document.getElementById("modalPoster").src=anime.image;
- document.getElementById("modalPoster").alt="Poster "+anime.title;
  document.getElementById("modalTitle").textContent=anime.title;
  document.getElementById("modalYear").textContent=anime.year;
  document.getElementById("modalGenre").textContent=anime.genre.join(", ");
  document.getElementById("modalStudio").textContent=anime.studio;
  document.getElementById("modalSynopsis").textContent=anime.synopsis;
  document.getElementById("modalStatus").textContent=anime.status;
+
  document.getElementById("modalDetailButton").onclick=()=>{
   closeModal();
   showDetail(anime.id);
  };
+
  document.getElementById("animeModal").classList.add("show");
  document.body.style.overflow="hidden";
 }
@@ -455,37 +980,66 @@ function closeModal(){
  document.getElementById("animeModal").classList.remove("show");
  document.body.style.overflow="";
 }
+
 function closeModalOutside(event){
  if(event.target.id==="animeModal")closeModal();
 }
 
+/* HALAMAN DETAIL */
+
 function showDetail(id){
- const anime=animeData.find(item=>item.id===id);
+ const anime=animeData.find(a=>a.id===id);
  if(!anime)return;
+
  currentAnime=anime;
  currentSeasonIndex=0;
+
  document.getElementById("homePage").classList.add("hidden");
  document.getElementById("detailPage").classList.remove("hidden");
 
  document.getElementById("detailContent").innerHTML=`
   <div class="detail-hero">
-   <img class="detail-poster" src="${anime.image}" alt="Poster ${anime.title}" onerror="this.style.display='none'">
+   <img class="detail-poster" src="${anime.image}" alt="${anime.title}"
+    onerror="this.style.display='none'">
+
    <div class="detail-info">
     <div class="eyebrow">NIMERAYA ANIME DETAIL</div>
     <h1>${anime.title}</h1>
     <div class="detail-meta">${anime.year} • ${anime.genre.join(" / ")}</div>
     <div class="detail-rating">★ Rating: ${anime.rating}</div>
+
     <p class="detail-description">${anime.synopsis}</p>
+
     <div class="detail-facts">
-     <div class="fact-card"><small>Judul alternatif</small><strong>${anime.altTitle}</strong></div>
-     <div class="fact-card"><small>Studio produksi</small><strong>${anime.studio}</strong></div>
-     <div class="fact-card"><small>Tanggal rilis</small><strong>${anime.premiere}</strong></div>
-     <div class="fact-card"><small>Jumlah episode</small><strong>${anime.episodeInfo}</strong></div>
-     <div class="fact-card"><small>Genre</small><strong>${anime.genre.join(", ")}</strong></div>
-     <div class="fact-card"><small>Status</small><strong>${anime.status}</strong></div>
+     <div class="fact-card">
+      <small>Judul alternatif</small>
+      <strong>${anime.altTitle}</strong>
+     </div>
+     <div class="fact-card">
+      <small>Studio produksi</small>
+      <strong>${anime.studio}</strong>
+     </div>
+     <div class="fact-card">
+      <small>Tanggal rilis</small>
+      <strong>${anime.premiere}</strong>
+     </div>
+     <div class="fact-card">
+      <small>Jumlah season</small>
+      <strong>${anime.seasons.length} bagian terdaftar</strong>
+     </div>
+     <div class="fact-card">
+      <small>Genre</small>
+      <strong>${anime.genre.join(", ")}</strong>
+     </div>
+     <div class="fact-card">
+      <small>Status</small>
+      <strong>${anime.status}</strong>
+     </div>
     </div>
-    <p class="detail-disclaimer">Rating belum ditetapkan oleh NimeRaya. Informasi jumlah episode dapat berubah untuk serial yang masih berlanjut.</p>
-    <button class="btn btn-primary" style="margin-top:18px" onclick="showHome()">← Kembali ke Katalog</button>
+
+    <p class="detail-note">
+     Informasi episode akan diperbarui setelah data diverifikasi.
+    </p>
    </div>
   </div>
 
@@ -493,39 +1047,40 @@ function showDetail(id){
    <h2>Season & Episode</h2>
    <p class="detail-description">Pilih season untuk melihat informasi episode anime.</p>
    <div class="season-tabs" id="seasonTabs"></div>
-   <div class="episode-list" id="episodeList"></div>
-   <p class="episode-note">Informasi episode akan ditampilkan setelah data diverifikasi. NimeRaya belum menyediakan pemutaran video untuk judul ini.</p>
-  </div>
-
-  <div class="character-section">
-   <h2>Karakter Utama</h2>
-   <p class="character-subtitle">Kenali karakter yang hadir dalam anime ini.</p>
-   <div class="character-grid" id="characterGrid"></div>
+   <div id="episodeList"></div>
+   <p class="detail-note">NimeRaya belum menyediakan pemutaran video untuk judul ini.</p>
   </div>
 
   <div class="detail-section">
-   <h2>Rekomendasi NimeRaya</h2>
-   <p class="detail-description">Jelajahi judul anime lainnya di katalog NimeRaya.</p>
-   <button class="btn btn-primary" onclick="showHome()">Jelajahi Anime Lain →</button>
+   <h2>Rekomendasi Anime</h2>
+   <p class="detail-description">Jelajahi judul anime lainnya di NimeRaya.</p>
+   <div class="recommend-grid" id="recommendGrid"></div>
   </div>
  `;
+
  renderSeasonTabs();
- renderCharacters();
- history.pushState({page:"detail",id:id},"","#anime-"+id);
+ renderRecommendations(anime.id);
+
+ history.pushState({page:"detail",id:anime.id},"","#anime-"+anime.id);
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
+/* SEASON */
+
 function renderSeasonTabs(){
- if(!currentAnime)return;
  const tabs=document.getElementById("seasonTabs");
+ if(!tabs||!currentAnime)return;
+
  tabs.innerHTML=currentAnime.seasons.map((season,index)=>`
-  <button class="season-tab ${index===currentSeasonIndex?"active":""}" onclick="selectSeason(${index})">${season.name}</button>
+  <button class="season-tab ${index===currentSeasonIndex?"active":""}"
+   onclick="selectSeason(${index})">${season.name}</button>
  `).join("");
+
  renderEpisodes();
 }
 
 function selectSeason(index){
- if(!currentAnime||!currentAnime.seasons[index])return;
+ if(!currentAnime)return;
  currentSeasonIndex=index;
  renderSeasonTabs();
 }
@@ -533,68 +1088,93 @@ function selectSeason(index){
 function renderEpisodes(){
  const list=document.getElementById("episodeList");
  if(!list||!currentAnime)return;
+
  const season=currentAnime.seasons[currentSeasonIndex];
+
  if(!season.episodes||season.episodes.length===0){
   list.innerHTML=`
    <div class="episode-empty">
     <strong>${season.name}</strong>
-    <p style="margin-top:6px">Daftar episode untuk season ini belum tersedia. Informasi akan ditambahkan setelah data resmi diverifikasi.</p>
+    <p style="margin-top:6px">
+     Daftar episode untuk season ini belum tersedia.
+     Informasi akan ditambahkan setelah data resmi diverifikasi.
+    </p>
    </div>`;
   return;
  }
+
  list.innerHTML=season.episodes.map((episode,index)=>`
   <div class="episode-item">
    <span>Episode ${index+1}: ${episode.title}</span>
-   <small>${episode.duration||"Informasi durasi belum tersedia"}</small>
+   <small>${episode.duration||"Durasi belum tersedia"}</small>
   </div>
  `).join("");
 }
 
-function renderCharacters(){
- const grid=document.getElementById("characterGrid");
- if(!grid||!currentAnime)return;
- const characters=characterData[currentAnime.id]||[];
+/* REKOMENDASI */
 
- if(!characters.length){
-  grid.innerHTML='<p class="episode-empty">Informasi karakter belum tersedia.</p>';
-  return;
- }
+function renderRecommendations(currentId){
+ const grid=document.getElementById("recommendGrid");
+ if(!grid)return;
 
- grid.innerHTML=characters.map(character=>{
-  const initials=character.name.split(" ").map(word=>word[0]).slice(0,2).join("").toUpperCase();
-  return `
-   <div class="character-card">
-    <div class="character-avatar">${initials}</div>
-    <div class="character-info">
-     <h3>${character.name}</h3>
-     <span>${character.role}</span>
-     <p>${character.description}</p>
-    </div>
-   </div>
-  `;
- }).join("");
+ const recommendations=animeData
+  .filter(a=>a.id!==currentId)
+  .slice(0,4);
+
+ grid.innerHTML=recommendations.map(anime=>`
+  <div class="recommend-card" onclick="showDetail('${anime.id}')">
+   <img src="${anime.image}" alt="${anime.title}" loading="lazy"
+    onerror="this.style.display='none'">
+   <strong>${anime.title}</strong>
+  </div>
+ `).join("");
 }
+
+/* NAVIGASI */
 
 function showHome(){
  closeModal();
+
  document.getElementById("detailPage").classList.add("hidden");
  document.getElementById("homePage").classList.remove("hidden");
+
  history.pushState({page:"home"},"",window.location.pathname);
+
  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goCatalog(){
+ document.getElementById("navLinks").classList.remove("open");
+ document.getElementById("homePage").classList.remove("hidden");
+ document.getElementById("detailPage").classList.add("hidden");
+
+ setTimeout(()=>{
+  document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+ },50);
 }
 
 function toggleMenu(){
  document.getElementById("navLinks").classList.toggle("open");
 }
 
-window.addEventListener("popstate",function(){
- document.getElementById("detailPage").classList.add("hidden");
- document.getElementById("homePage").classList.remove("hidden");
+window.addEventListener("popstate",function(event){
  closeModal();
+
+ if(event.state&&event.state.page==="detail"){
+  showDetail(event.state.id);
+ }else{
+  document.getElementById("detailPage").classList.add("hidden");
+  document.getElementById("homePage").classList.remove("hidden");
+ }
 });
 
+/* MULAI WEBSITE */
+
 document.getElementById("year").textContent=new Date().getFullYear();
+
+renderFilters();
 renderAnime();
+
 </script>
 </body>
 </html>
